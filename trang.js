@@ -177,6 +177,9 @@ async function layQR() {      // lấy sẵn tệp ảnh để bấm nút là m�
   try { const b = await (await fetch($('luu-qr').href)).blob(); qrTep = new File([b], $('luu-qr').download, { type: b.type }); } catch {}
 }
 const trongApp = /musical_ly|bytedance|tiktok|trill|fban|fbav|instagram|zalo/i.test(navigator.userAgent), cham = matchMedia('(pointer:coarse)').matches;
+/* đang mở trong app thì mời mở bằng trình duyệt ngoài; đóng rồi thì bảy ngày sau mới nhắc lại */
+if (trongApp && Date.now() - (nho('ngoai').luc || 0) > 6048e5) $('ngoai').hidden = false;
+$('dong-ngoai').onclick = () => { $('ngoai').hidden = true; nho('ngoai', { luc: Date.now() }); };
 $('luu-qr').addEventListener('click', async e => {
   if (cham && qrTep && navigator.canShare?.({ files: [qrTep] })) { e.preventDefault(); try { await navigator.share({ files: [qrTep] }); } catch (l) { if (l.name !== 'AbortError') bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); } }
   else if (trongApp) { e.preventDefault(); bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); }      // trình duyệt trong app thường chặn tải tệp
@@ -207,7 +210,7 @@ function hien(h) {
   if (v === 'moi') { if (!$('qr').src) { timQR(); } layQR(); }
   for (const x of ['nha', 'tat-ca', 'sach', 'quyt', 'thu', 'moi']) $('v-' + x).hidden = x !== v;
   if (n) { hienNutChon(); $('ten-ds').textContent = n === het ? 'Tất cả truyện' : n; }
-  document.body.classList.toggle('co-thanh', v === 'sach');
+  document.body.dataset.man = v; document.body.classList.toggle('co-thanh', v === 'sach');
   if (v !== 'tat-ca') document.activeElement?.blur?.();
   $('bao').className = ''; document.title = s ? s.ten + ' | Góc Sách Của Quýt' : 'Góc Sách Của Quýt';
   scrollTo(0, quay ? cho[h] || 0 : 0); xemHang();

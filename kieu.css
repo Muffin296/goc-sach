@@ -28,6 +28,11 @@ a.giay:active,button.giay:active,.dong:active,.qua:active,.ray a:active,.ba a:ac
 /* trang đầu: biển, ô tìm, hai nút và hàng sách đầu nằm gọn trong màn hình đầu */
 #v-nha{padding-bottom:calc(20*var(--u))}
 #v-nha::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(800*var(--u));background:radial-gradient(calc(640*var(--u)) calc(420*var(--u)) at 47% calc(480*var(--u)),rgba(255,190,110,.4),rgba(255,190,110,.12) 55%,transparent 78%);pointer-events:none}
+/* lời mời mở bằng trình duyệt ngoài, chỉ hiện trong TikTok và các app khác */
+#ngoai{display:flex;align-items:center;gap:4px;margin:8px calc(26*var(--u)) 10px;padding:8px 4px 8px 14px;border-radius:calc(20*var(--u));background-color:var(--kem);color:var(--muc);font-size:var(--f1);line-height:1.45}
+#ngoai[hidden],body[data-man=quyt] #ngoai{display:none}
+#ngoai p{flex:1;min-width:0;text-wrap:pretty}#ngoai b{font-weight:800}
+#ngoai button{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--muc)}#ngoai svg{width:16px;height:16px}
 .bien{position:relative;height:calc(192*var(--u));overflow:hidden}
 .bien img{position:absolute;left:calc(130*var(--u));top:calc(-30*var(--u));width:calc(820*var(--u))}
 .bien h1{position:absolute;left:calc(300*var(--u));top:calc(54*var(--u));font-size:calc(62*var(--u));line-height:calc(80*var(--u));white-space:nowrap;text-shadow:calc(4*var(--u)) calc(6*var(--u)) calc(5*var(--u)) rgba(30,14,8,.8)}
