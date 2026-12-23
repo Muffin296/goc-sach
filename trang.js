@@ -17,12 +17,12 @@ const anhBia = (s, lop = '', cham = false) => s.bia
 const bia = anhBia;
 const dinh = t => t.replace(/ (?=\S+$)/, '\u00a0');      // hai chữ cuối không rời nhau
 const tiLe = s => `style="--r:${s.bia ? (430 / s.cao).toFixed(4) : .7}"`;
-const biaKe = s => s.nhan ? `<span class="co-nhan">${anhBia(s, '', true)}<b>${s.ten}</b></span>` : anhBia(s, '', true);   // sách bày trên kệ
+const biaKe = s => { const b = anhBia(s, '', true); return s.nhan ? `<span class="co-nhan">${b}<b>${s.ten}</b></span>` : b; };   // sách bày trên kệ
 
 /* ---------- vẽ sẵn các phần cố định ---------- */
 $('cac-hang').innerHTML = HANG.map(h => `
   <div class="hang giay"><a class="ten-hang" href="${linkNhom(h.ten)}" aria-label="Xem hết ${h.ten}"><h2>${h.ten}</h2><span class="mui">${icon('toi')}</span></a>
-  <div class="ray">${h.sach.map(k => `<a ${tiLe(theo(k))} href="#${theo(k).slug}" aria-label="${theo(k).ten}">${biaKe(theo(k))}</a>`).join('')}</div></div><div class="van giay"></div>`).join('');
+  <div class="ray">${h.sach.map(k => `<a ${tiLe(theo(k))} href="#${theo(k).slug}" aria-label="${theo(k).ten}">${biaKe(theo(k)).replace(' src="hinh/bia-', ' data-src="hinh/bia-')}</a>`).join('')}</div></div><div class="van giay"></div>`).join('');
 $('day-nha').innerHTML = [het, ...coSach].map(n => `<a class="vien giay kem" href="${linkNhom(n)}">${n === het ? 'Tất cả truyện' : n}${dem(n)}</a>`).join('');
 
 /* ---------- danh sách, tìm, lọc ---------- */
@@ -76,9 +76,11 @@ function choLuot(o) {
 const xemHang = () => cacHang.forEach(f => f());
 addEventListener('resize', xemHang); addEventListener('load', xemHang);
 document.querySelectorAll('.day,.ray').forEach(choLuot);
-/* bìa trên kệ: màn đang ẩn thì không tải; kệ hiện ra thì tải các bìa đang thấy và trước một bề ngang kệ, lướt tới là có sẵn */
-if ('IntersectionObserver' in window) document.querySelectorAll('.ray').forEach(o => {
-  const canh = new IntersectionObserver(ds => ds.forEach(x => { if (x.isIntersecting) { x.target.querySelectorAll('img').forEach(a => { a.loading = 'eager'; }); canh.unobserve(x.target); } }), { root: o, rootMargin: '0px 100% 0px 100%' });
+/* bìa trên kệ để data-src: màn đang ẩn thì không tải; kệ hiện ra thì tải các bìa đang thấy và trước hơn nửa kệ, lướt tới là có sẵn */
+const taiBia = o => o.querySelectorAll('img[data-src]').forEach(a => { a.loading = 'eager'; a.src = a.dataset.src; a.removeAttribute('data-src'); });
+document.querySelectorAll('.ray').forEach(o => {
+  if (!('IntersectionObserver' in window)) return taiBia(o);
+  const canh = new IntersectionObserver(ds => ds.forEach(x => { if (x.isIntersecting) { taiBia(x.target); canh.unobserve(x.target); } }), { root: o, rootMargin: '0px 60% 0px 60%' });
   for (const a of o.children) canh.observe(a);
 });
 
