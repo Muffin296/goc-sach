@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Góc Sách Của Quýt</title>
+<meta name="description" content="Tìm lại truyện Quýt đã kể, đọc giới thiệu từng cuốn, hoặc trả lời 3 câu để nhận 1 cuốn hợp với bạn.">
+<meta name="theme-color" content="#1d2c44">
+<link rel="icon" type="image/png" sizes="64x64" href="hinh/bieu-tuong-64.png"><link rel="apple-touch-icon" href="hinh/bieu-tuong-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Góc Sách Của Quýt"><meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://muffin296.github.io/goc-sach/">
+<meta property="og:title" content="Góc Sách Của Quýt"><meta property="og:description" content="Tìm lại truyện Quýt đã kể, đọc giới thiệu từng cuốn, hoặc trả lời 3 câu để nhận 1 cuốn hợp với bạn.">
+<meta property="og:image" content="https://muffin296.github.io/goc-sach/hinh/chia-se.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- tho.webp là nền giấy của mọi thẻ, cũng là phần lớn nhất hiện lên đầu tiên: tải sớm cùng lúc với CSS -->
+<link rel="preload" as="image" href="hinh/tho.webp" fetchpriority="high"><link rel="preload" as="image" href="hinh/mat-tu.webp"><link rel="preload" as="image" href="hinh/bien.webp">
+<link rel="preload" as="font" type="font/woff2" href="chu/bvp-500-la.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="chu/bvp-500-vi.woff2" crossorigin>
+<link rel="stylesheet" href="kieu.css">
+</head>
+<body>
+<div id="trang">
+
+<section id="v-nha" hidden>
+  <header class="bien"><img src="hinh/bien.webp" alt="" width="1000" height="262"><h1>Góc Sách Của Quýt</h1></header>
+  <div class="tim-nha">
+    <button class="o-tim giay" id="mo-tim" type="button"><svg><use href="#i-kinh"/></svg><span>Tìm truyện, tác giả</span></button>
+  </div>
+  <nav class="day day-nha" id="day-nha" aria-label="Xem truyện theo thể loại"></nav>
+  <div class="mat">
+    <img class="mat-tu" src="hinh/mat-tu.webp" alt="" width="1080" height="294">
+    <a class="qua" href="#hom-nay-doc-gi" aria-label="Hôm nay đọc gì?"><img src="hinh/quyt.webp" alt="" width="244" height="260"></a>
+    <a class="hom" href="#thu-gui-quyt" aria-label="Thư gửi Quýt"></a>
+  </div>
+  <div class="tu">
+    <div class="the2">
+      <a class="the cam giay" href="#hom-nay-doc-gi"><b>Hôm nay đọc gì?</b><span>Trả lời 3 câu, nhận 1 cuốn</span></a>
+      <a class="the giay" href="#thu-gui-quyt"><b>Thư gửi Quýt</b><span>Gửi truyện bạn muốn Quýt&nbsp;kể</span></a>
+    </div>
+    <div id="cac-hang"></div>
+    <div class="o-cuoi giay"><img src="hinh/o-meo.webp" alt="Mèo đen nằm ngủ cạnh chậu quýt" width="972" height="306" loading="lazy"></div>
+    <div class="van giay"></div>
+  </div>
+  <nav class="chan" aria-label="Ủng hộ và liên hệ"><a class="vien" id="mo-moi" href="#moi-quyt" hidden><img src="hinh/quyt.webp" alt="" width="244" height="260">Mời Quýt vài quả quýt</a><a class="vien" id="lien-he" hidden>Liên hệ</a></nav>
+</section>
+
+<section id="v-tat-ca" hidden>
+  <div class="dau-dinh">
+    <h2 class="an" id="ten-ds">Tất cả truyện</h2>
+    <div class="hang-tim"><button class="tron giay lui" type="button" aria-label="Quay lại"><svg><use href="#i-lui"/></svg></button>
+    <div class="o-tim giay"><svg><use href="#i-kinh"/></svg><input id="tim" type="search" placeholder="Tìm truyện, tác giả" aria-label="Tìm truyện, tác giả" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="xoa-tim" type="button" aria-label="Xóa chữ đã gõ" hidden><svg><use href="#i-dong"/></svg></button></div></div>
+    <nav class="day" id="day-loc" aria-label="Lọc theo thể loại"></nav>
+  </div>
+  <div class="ds" id="ds" aria-live="polite"></div>
+  <img class="ban-meo" src="hinh/ban-meo.webp" alt="" width="1080" height="490" loading="lazy">
+</section>
+
+<section id="v-sach" hidden></section>
+
+<section id="v-quyt" hidden>
+  <div class="nen-mo"></div>
+  <header class="dau"><a class="ten" href="#trang-dau"><img src="hinh/quyt.webp" alt="" width="244" height="260">Góc Sách Của Quýt</a><button class="tron giay" id="dong-quyt" type="button" aria-label="Đóng"><svg><use href="#i-dong"/></svg></button></header>
+  <div id="hoi"></div>
+</section>
+
+<section id="v-thu" hidden>
+  <header class="dau"><button class="tron giay lui" type="button" aria-label="Quay lại"><svg><use href="#i-lui"/></svg></button><h2>Thư gửi Quýt</h2><a class="qnho" href="#trang-dau" aria-label="Về trang đầu"><img src="hinh/quyt.webp" alt="" width="244" height="260"></a></header>
+  <img class="hom-to" src="hinh/hom-thu.webp" alt="Hòm thư đỏ" width="300" height="240" loading="lazy">
+  <form class="la-thu giay" id="thu" novalidate>
+    <p class="mo-dau">Bạn muốn Quýt kể truyện nào?</p>
+    <label for="t-ten">Tên truyện</label><input id="t-ten" type="text" maxlength="120" autocomplete="off">
+    <label for="t-tg">Tác giả, nếu bạn nhớ</label><input id="t-tg" type="text" maxlength="80" autocomplete="off">
+    <label for="t-loi">Lời nhắn cho Quýt</label><textarea id="t-loi" rows="3" maxlength="500"></textarea>
+    <button class="nut cam giay" type="submit">Gửi cho Quýt<svg><use href="#i-toi"/></svg></button>
+    <p id="t-bao" role="status"></p>
+  </form>
+</section>
+
+<section id="v-moi" hidden>
+  <header class="dau"><button class="tron giay lui" type="button" aria-label="Quay lại"><svg><use href="#i-lui"/></svg></button><h2>Mời Quýt vài quả quýt</h2></header>
+  <div class="la-moi giay">
+    <img class="qua-moi" src="hinh/quyt.webp" alt="" width="244" height="260">
+    <p class="mo-dau">Cảm ơn bạn đã mời Quýt!</p>
+    <img id="qr" alt="Mã QR chuyển khoản ủng hộ Quýt">
+    <a class="nut cam giay" id="luu-qr">Lưu mã QR</a>
+    <p class="cach">Không lưu được thì nhấn giữ mã nhé.</p>
+  </div>
+</section>
+</div>
+<div id="bao" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-kinh" viewBox="0 0 60 60"><circle cx="25" cy="25" r="17" fill="none" stroke="currentColor" stroke-width="7"/><path d="M38 38 53 53" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></symbol>
+<symbol id="i-o" viewBox="0 0 32 32"><path fill="currentColor" d="M3 1h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm17 0h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM3 18h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Zm17 0h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="i-toi" viewBox="0 0 40 40"><path d="M14 6 28 20 14 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-lui" viewBox="0 0 40 40"><path d="M25 6 11 20 25 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-dong" viewBox="0 0 40 40"><path d="M8 8 32 32M32 8 8 32" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="i-chia" viewBox="0 0 40 40"><path d="M31 7 8 20 31 33" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="31" cy="7" r="6.5" fill="currentColor"/><circle cx="8" cy="20" r="6.5" fill="currentColor"/><circle cx="31" cy="33" r="6.5" fill="currentColor"/></symbol>
+<symbol id="i-gio" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="5"/><path d="M24 13V25L32 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="i-anh" viewBox="0 0 72 54"><path fill="currentColor" fill-rule="evenodd" d="M6 0h60a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6Zm0 6v42h60V6Z"/><circle cx="50" cy="18" r="6" fill="currentColor"/><path fill="currentColor" d="M8 46 26 20 40 36 48 28 64 46Z"/></symbol>
+</defs></svg>
+<script src="du-lieu.js"></script>
+<script src="trang.js"></script>
+</body>
+</html>

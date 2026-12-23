@@ -1,0 +1,187 @@
+{
+const $ = i => document.getElementById(i);
+const theo = k => SACH.find(s => s.khoa === k);
+const slug = t => bo(t).replace(/ /g, '-');
+function bo(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/ +/g, ' ').trim(); }
+const icon = i => `<svg aria-hidden="true"><use href="#i-${i}"/></svg>`;
+const sap = 'Sắp lên video', da = 'Đã lên video', het = 'Tất cả';
+const coSach = THE_LOAI.filter(t => SACH.some(s => s.tl.includes(t)));
+const nhom = [het, da, sap, ...coSach];
+const trongNhom = (s, n) => n === het || (n === sap ? !s.dang : n === da ? s.dang : s.tl.includes(n));
+const dem = n => `<small>${SACH.filter(s => trongNhom(s, n)).length}</small>`;
+const linkNhom = n => n === het ? '#tat-ca' : '#loai-' + slug(n);
+
+const anhBia = (s, lop = '') => s.bia
+  ? `<img class="bia ${lop}" src="hinh/bia-${s.khoa}.webp" alt="Bìa sách ${s.ten}" width="430" height="${s.cao}" decoding="async">`
+  : `<span class="bia trong ${lop}"><img src="hinh/quyt.webp" alt="" width="244" height="260"><b>${s.ten}</b></span>`;
+const bia = anhBia;
+const dinh = t => t.replace(/ (?=\S+$)/, '\u00a0');      // hai chữ cuối không rời nhau
+const tiLe = s => `style="--r:${s.bia ? (430 / s.cao).toFixed(4) : .7}"`;
+const biaKe = s => s.nhan ? `<span class="co-nhan">${anhBia(s)}<b>${s.ten}</b></span>` : anhBia(s);   // sách bày trên kệ
+
+/* ---------- vẽ sẵn các phần cố định ---------- */
+$('cac-hang').innerHTML = HANG.map(h => `
+  <div class="hang giay"><a class="ten-hang" href="${linkNhom(h.ten)}" aria-label="Xem hết ${h.ten}"><h2>${h.ten}</h2><span class="mui">${icon('toi')}</span></a>
+  <div class="ray">${h.sach.map(k => `<a ${tiLe(theo(k))} href="#${theo(k).slug}" aria-label="${theo(k).ten}">${biaKe(theo(k))}</a>`).join('')}</div></div><div class="van giay"></div>`).join('');
+$('day-nha').innerHTML = [het, ...coSach].map(n => `<a class="vien giay kem" href="${linkNhom(n)}">${n === het ? 'Tất cả truyện' : n}${dem(n)}</a>`).join('');
+
+/* ---------- danh sách, tìm, lọc ---------- */
+let loc = het;
+function veDanhSach() {
+  const q = bo($('tim').value).split(' ').filter(Boolean);
+  const ds = SACH.filter(s => trongNhom(s, loc) && q.every(w => bo(s.ten + ' ' + s.tg).includes(w)));
+  $('xoa-tim').hidden = !$('tim').value;
+  $('day-loc').innerHTML = nhom.map(n => `<button type="button" class="vien giay${n === loc ? ' chon' : ''}" aria-pressed="${n === loc}" data-n="${n}">${n}${dem(n)}</button>`).join('');
+  $('ds').innerHTML = ds.map(s => `<a class="dong giay" href="#${s.slug}">${bia(s, 'nho')}<span class="chu"><b>${s.ten}</b><span>${s.tg}</span>${s.dang ? '' : `<i>${sap}</i>`}</span><span class="mui">${icon('toi')}</span></a>`).join('')
+    || `<div class="khong"><p>Quýt chưa kể truyện này.</p><a class="nut cam giay" href="#thu-gui-quyt" id="xin-ke">Gửi thư cho Quýt${icon('toi')}</a></div>`;
+}
+function hienNutChon() { const c = $('day-loc').querySelector('.chon'); if (c) $('day-loc').scrollLeft = c.offsetLeft - $('day-loc').offsetWidth / 2 + c.offsetWidth / 2; }
+$('tim').addEventListener('input', () => { if ($('tim').value && loc !== het) doiNhom(het); else veDanhSach(); });
+$('tim').addEventListener('keydown', e => { if (e.key === 'Enter') $('tim').blur(); });
+$('xoa-tim').onclick = () => { $('tim').value = ''; veDanhSach(); $('tim').focus(); };
+$('ds').addEventListener('click', e => { if (e.target.closest('#xin-ke') && !LINK_THU) $('t-ten').value = $('tim').value.trim(); });
+$('day-loc').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { if (b.dataset.n !== het) $('tim').value = ''; doiNhom(b.dataset.n); } });
+function doiNhom(n) {
+  const x = $('day-loc').scrollLeft; loc = n; try { history.replaceState(null, '', linkNhom(n)); duong[duong.length - 1] = linkNhom(n).slice(1); } catch {}
+  veDanhSach(); $('day-loc').scrollLeft = x; hienNutChon(); scrollTo(0, 0); xemHang();
+}
+$('mo-tim').onclick = () => { $('tim').value = ''; location.hash = 'tat-ca'; hien('tat-ca'); $('tim').focus(); };
+
+/* ---------- lướt ngang: ngón tay, kéo chuột, lăn chuột, hoặc bấm mũi tên hai bên ---------- */
+const cacHang = [];
+function choLuot(o) {
+  const khung = document.createElement('div'); khung.className = 'truot'; o.before(khung); khung.append(o);
+  const nut = [['trai', 'lui', 'Lướt sang trái', -1], ['phai', 'toi', 'Lướt sang phải', 1]].map(([lop, hinh, ten, huong]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mt ' + lop; b.setAttribute('aria-label', ten); b.innerHTML = icon(hinh);
+    b.onclick = () => o.scrollBy({ left: huong * o.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    khung.append(b); return b;
+  });
+  const xem = () => { nut[0].hidden = o.scrollLeft < 4; nut[1].hidden = o.scrollLeft > o.scrollWidth - o.clientWidth - 4; o.classList.toggle('con-trai', !nut[0].hidden); o.classList.toggle('con-phai', !nut[1].hidden); };
+  o.addEventListener('scroll', xem, { passive: true }); cacHang.push(xem);
+  let x0 = null, dau = 0, daKeo = false;
+  o.addEventListener('pointerdown', e => { daKeo = false; if (e.pointerType === 'mouse' && e.button === 0) { x0 = e.clientX; dau = o.scrollLeft; } });
+  const tha = () => { if (x0 === null) return; x0 = null; o.classList.remove('keo'); setTimeout(() => { daKeo = false; }, 60); };
+  addEventListener('pointermove', e => {
+    if (x0 === null) return; if (!e.buttons) return tha(); const d = e.clientX - x0;
+    if (!daKeo && Math.abs(d) > 6) { daKeo = true; o.classList.add('keo'); }
+    if (daKeo) o.scrollLeft = dau - d;
+  });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, tha);
+  o.addEventListener('dragstart', e => e.preventDefault());
+  o.addEventListener('click', e => { if (daKeo) { e.preventDefault(); e.stopPropagation(); daKeo = false; } }, true);   // vừa kéo xong thì không tính là bấm
+  if (o.classList.contains('day')) o.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; const cu = o.scrollLeft; o.scrollLeft += e.deltaY; if (o.scrollLeft !== cu) e.preventDefault();
+  }, { passive: false });
+}
+const xemHang = () => cacHang.forEach(f => f());
+addEventListener('resize', xemHang); addEventListener('load', xemHang);
+document.querySelectorAll('.day,.ray').forEach(choLuot);
+
+/* ---------- trang một cuốn ---------- */
+function veSach(s) {
+  const nutVideo = s.dang && s.video ? `<a class="nut giay" href="${s.video}" target="_blank" rel="noopener">Xem video</a>`
+    : `<button class="nut khoa" type="button" disabled>${s.dang ? 'Link video sắp có' : 'Video sắp lên'}</button>`;
+  const nutLink = s.link ? `<a class="nut cam giay" href="${s.link}" target="_blank" rel="noopener sponsored">Link sách</a>`
+    : `<button class="nut khoa" type="button" disabled>Link sách sắp có</button>`;
+  $('v-sach').innerHTML = `
+  <header class="dau"><button class="tron giay lui" type="button" aria-label="Quay lại">${icon('lui')}</button><a class="ten" href="#trang-dau"><img src="hinh/quyt.webp" alt="">Góc Sách Của Quýt</a><button class="tron giay" type="button" id="chia" aria-label="Chia sẻ">${icon('chia')}</button></header>
+  <img class="canh" src="hinh/canh-${s.khoa}.webp" alt="Một cảnh trong video ${s.ten}" width="900" height="477">
+  <div class="gt">${bia(s)}<div><h2 class="${s.ten.length > 20 ? 'dai' : ''}">${dinh(s.ten)}</h2><p>${s.tg}</p></div></div>
+  <div class="tls">${s.tl.map(t => `<a class="vien xanh" href="${linkNhom(t)}">${t}</a>`).join('')}</div>
+  <p class="chot">${dinh(s.chot)}</p><p class="tom">${s.gioi}</p>
+  <h3>Có thể bạn thích</h3>
+  <div class="ba">${s.goi.map(k => `<a ${tiLe(theo(k))} href="#${theo(k).slug}" aria-label="${theo(k).ten}">${biaKe(theo(k))}</a>`).join('')}</div><div class="van giay"></div>
+  <div class="thanh">${nutVideo}${nutLink}</div>`;
+  $('chia').onclick = () => chiaSe(s);
+}
+async function chiaSe(s) {
+  const trongKhung = self !== top, goc = DIA_CHI && (trongKhung || location.protocol === 'file:') ? DIA_CHI : location.href.split('#')[0], url = goc + '#' + s.slug;
+  if (navigator.share && !trongKhung) { try { await navigator.share({ title: s.ten + ', ' + s.tg, url }); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); bao('Đã chép link cuốn này'); } catch { bao('Chép giúp mình link này nhé: ' + url, 9000); }
+}
+
+/* ---------- bóc quýt ---------- */
+let tra = [];
+function veHoi() {
+  const i = tra.length;
+  if (i < 3) {
+    const c = CAU_HOI[i];
+    $('hoi').innerHTML = `<div class="cau"><div class="tien" role="img" aria-label="Câu ${i + 1} trong 3">${[0, 1, 2].map(k => `<i class="${k <= i ? 'co' : ''}"></i>`).join('')}</div>
+      <h2>${dinh(c.hoi)}</h2><img class="boc" src="hinh/boc-${i + 1}.webp" alt="" width="760" height="612">
+      ${c.chon.map((t, k) => `<button class="nut giay" type="button" data-k="${k}">${t}${icon('toi')}</button>`).join('')}
+      <button class="chu-nut" type="button" data-lui${i ? '' : ' disabled'}>Câu trước</button></div>`;
+  } else {
+    const s = theo(KET[tra[0]][tra[1]][tra[2]]);
+    $('hoi').innerHTML = `<div class="cau"><div class="ket"><img class="no" src="hinh/no.webp" alt="" width="860" height="325">${bia(s)}</div>
+      <h2 class="ten-ket">${dinh(s.ten)}</h2><p class="ly">${LY_DO[tra[0]]}</p>
+      <a class="nut cam giay" href="#${s.slug}">Xem cuốn này${icon('toi')}</a><button class="chu-nut" type="button" data-lai>Bóc quả khác</button></div>`;
+  }
+}
+$('hoi').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k) tra.push(+b.dataset.k); else if ('lui' in b.dataset) tra.pop(); else tra = [];
+  veHoi(); scrollTo(0, 0);
+});
+$('dong-quyt').onclick = lui;
+
+/* ---------- thư: có LINK_THU thì chỉ còn nút mở Google Form ---------- */
+if (LINK_THU) $('thu').innerHTML = `<p class="mo-dau">Bạn muốn Quýt kể truyện nào?</p><a class="nut cam giay" href="${LINK_THU}" target="_blank" rel="noopener">Viết thư cho Quýt${icon('toi')}</a><p id="t-bao" role="status"></p>`;
+$('thu').addEventListener('submit', e => {
+  e.preventDefault(); const o = $('t-bao');
+  if (!$('t-ten').value.trim()) { o.textContent = 'Bạn ghi tên truyện trước nhé.'; $('t-ten').focus(); return; }
+  document.activeElement?.blur(); o.textContent = 'Hòm thư chưa mở nên thư chưa gửi đi. Bạn bình luận tên truyện dưới video giúp Quýt nhé.';
+});
+$('thu').addEventListener('input', () => { $('t-bao').textContent = ''; });
+
+/* ---------- mời quýt và liên hệ ---------- */
+let qrTep = null;
+function timQR(i = 0) {      // dò xem đã có ảnh mã QR chưa, có mới hiện dòng mời
+  if (i >= ANH_QR.length) { if (!$('v-moi').hidden) hien('trang-dau'); return; } const a = new Image();
+  a.onload = () => { const q = $('qr'), n = $('luu-qr'); q.src = n.href = ANH_QR[i]; q.width = a.naturalWidth; q.height = a.naturalHeight; n.download = 'ma-qr-goc-sach-cua-quyt' + ANH_QR[i].slice(ANH_QR[i].lastIndexOf('.')); $('mo-moi').hidden = false; if (!$('v-moi').hidden) layQR(); };
+  a.onerror = () => timQR(i + 1); a.src = ANH_QR[i];
+}
+if (MOI_QUYT) { if (document.readyState === 'complete') timQR(); else addEventListener('load', () => timQR()); }
+async function layQR() {      // lấy sẵn tệp ảnh để bấm nút là mở được bảng chia sẻ ngay
+  if (qrTep || !$('luu-qr').href) return;
+  try { const b = await (await fetch($('luu-qr').href)).blob(); qrTep = new File([b], $('luu-qr').download, { type: b.type }); } catch {}
+}
+const trongApp = /musical_ly|bytedance|tiktok|trill|fban|fbav|instagram|zalo/i.test(navigator.userAgent), cham = matchMedia('(pointer:coarse)').matches;
+$('luu-qr').addEventListener('click', async e => {
+  if (cham && qrTep && navigator.canShare?.({ files: [qrTep] })) { e.preventDefault(); try { await navigator.share({ files: [qrTep] }); } catch (l) { if (l.name !== 'AbortError') bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); } }
+  else if (trongApp) { e.preventDefault(); bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); }      // trình duyệt trong app thường chặn tải tệp
+});
+if (LIEN_HE) { $('lien-he').href = 'mailto:' + LIEN_HE; $('lien-he').hidden = false; }
+$('lien-he').addEventListener('click', async () => { let c = ''; try { await navigator.clipboard.writeText(LIEN_HE); c = 'Đã chép mail: '; } catch {} bao((c || 'Mail của Quýt: ') + LIEN_HE, 6000); });      // máy không mở được app mail vẫn có địa chỉ
+
+/* ---------- thông báo nhỏ, nút lùi, chuyển trang ---------- */
+let hen;
+function bao(t, ms = 2800) { $('bao').textContent = t; $('bao').className = 'co'; clearTimeout(hen); hen = setTimeout(() => { $('bao').className = ''; }, ms); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-bao]'); if (b) bao(b.dataset.bao); else if (e.target.closest('.lui')) lui(); else { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); const h = a.getAttribute('href').slice(1); if (h === duong[duong.length - 1]) return; if (h === duong[duong.length - 2]) return lui(); location.hash = h; hien(h); } } });
+
+let henLui; const duong = [], cho = {};      // đường đã đi, vị trí cuộn của từng trang
+function lui() {
+  if (duong.length < 2) { location.hash = 'trang-dau'; hien('trang-dau'); return; }
+  const truoc = duong[duong.length - 2]; hien(truoc); history.back();      // đổi màn hình ngay, rồi mới lùi địa chỉ
+  henLui = setTimeout(() => { if (location.hash.slice(1) !== truoc && !(truoc === 'trang-dau' && !location.hash)) history.replaceState(null, '', '#' + truoc); }, 500);
+}
+function hien(h) {
+  h = h || 'trang-dau'; if (h === 'the-loai') h = 'tat-ca'; if (duong[duong.length - 1] === h) return;
+  clearTimeout(henLui); const cu = duong[duong.length - 1]; if (cu) cho[cu] = scrollY;
+  const quay = duong[duong.length - 2] === h; if (quay) duong.pop(); else duong.push(h);
+  const s = SACH.find(x => x.slug === h), n = nhom.find(x => linkNhom(x) === '#' + h);
+  const v = s ? 'sach' : n ? 'tat-ca' : h === 'hom-nay-doc-gi' ? 'quyt' : h === 'thu-gui-quyt' ? 'thu' : h === 'moi-quyt' && MOI_QUYT ? 'moi' : 'nha';
+  if (s) veSach(s);
+  if (n) { if (!quay && n !== het) $('tim').value = ''; loc = n; veDanhSach(); }
+  if (v === 'quyt') { if (!quay) tra = []; veHoi(); for (const i of ['boc-2', 'boc-3', 'no']) new Image().src = `hinh/${i}.webp`; }
+  if (v === 'moi') { if (!$('qr').src) { timQR(); } layQR(); }
+  for (const x of ['nha', 'tat-ca', 'sach', 'quyt', 'thu', 'moi']) $('v-' + x).hidden = x !== v;
+  if (n) { hienNutChon(); $('ten-ds').textContent = n === het ? 'Tất cả truyện' : n; }
+  document.body.classList.toggle('co-thanh', v === 'sach');
+  if (v !== 'tat-ca') document.activeElement?.blur?.();
+  $('bao').className = ''; document.title = s ? s.ten + ' | Góc Sách Của Quýt' : 'Góc Sách Của Quýt';
+  scrollTo(0, quay ? cho[h] || 0 : 0); xemHang();
+}
+const doc = () => hien(decodeURIComponent(location.hash.slice(1)));
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('hashchange', doc); doc();
+}
