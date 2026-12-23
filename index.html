@@ -67,10 +67,10 @@
   <img class="hom-to" src="hinh/hom-thu.webp" alt="Hòm thư đỏ" width="300" height="240" loading="lazy">
   <form class="la-thu giay" id="thu" novalidate>
     <p class="mo-dau">Bạn muốn Quýt kể truyện nào?</p>
-    <label for="t-ten">Tên truyện</label><input id="t-ten" type="text" maxlength="120" autocomplete="off">
-    <label for="t-tg">Tác giả, nếu bạn nhớ</label><input id="t-tg" type="text" maxlength="80" autocomplete="off">
+    <label for="t-ban">Tên bạn là gì?</label><input id="t-ban" type="text" maxlength="60" autocomplete="nickname">
+    <label for="t-ten">Tên truyện bạn muốn nghe</label><input id="t-ten" type="text" maxlength="120" autocomplete="off">
     <label for="t-loi">Lời nhắn cho Quýt</label><textarea id="t-loi" rows="3" maxlength="500"></textarea>
-    <button class="nut cam giay" type="submit">Gửi cho Quýt<svg><use href="#i-toi"/></svg></button>
+    <button class="nut cam giay" type="submit" id="t-gui">Gửi cho Quýt<svg><use href="#i-toi"/></svg></button>
     <p id="t-bao" role="status"></p>
   </form>
 </section>
