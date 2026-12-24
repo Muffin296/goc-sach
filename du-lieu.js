@@ -15,6 +15,11 @@ const MOI_QUYT = true;   // true là hiện dòng "Mời Quýt vài quả quýt"
 const ANH_QR = ['hinh/ma-qr.jpg', 'hinh/ma-qr.png', 'hinh/ma-qr.jpeg'];   // thả ảnh mã QR vào hinh/ với một trong ba tên này; chưa có ảnh thì trang tự ẩn mục mời quýt
 
 const SACH = [
+  { khoa: 'namxuong', slug: 'nguoi-con-gai-nam-xuong', ten: 'Chuyện người con gái Nam Xương', tg: 'Nguyễn Dữ', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7722756433275669761', link: 'https://s.shopee.vn/80FF4qcFzk', bia: true, cao: 594, nhan: true,
+    tl: ['Văn học Việt Nam', 'Văn học kinh điển'], goi: ['aphu', 'thuyen', 'laohac'],
+    hop: ['khoc', 'nghen', 'nghi', 'dungvoi', 'chacon', 'me', 'hieulam', 'lang', 'nuoc'],
+    chot: 'Một câu nói thật của con, một nỗi oan của mẹ.',
+    gioi: 'Ba năm chồng đi lính, Vũ Nương một mình nuôi con thơ, chăm mẹ chồng tới ngày cuối. Trương Sinh trở về, bé Đản lại kể có một người đàn ông đêm nào cũng đến. Chàng nổi ghen, đuổi vợ khỏi nhà mà giấu không nói lý do. Người đàn ông ấy là ai?' },
   { khoa: 'vonhat', slug: 'vo-nhat', ten: 'Vợ nhặt', tg: 'Kim Lân', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7722345992435059969', link: 'https://s.shopee.vn/2LasKPkxvc', bia: true, cao: 597,
     tl: ['Văn học Việt Nam', 'Truyện ngắn Việt Nam'], goi: ['laohac', 'aphu', 'thuyen'],
     hop: ['am', 'hyvong', 'tinhnguoi', 'chacon', 'nuong', 'me', 'ngheo', 'lang', 'xom'],
@@ -45,11 +50,6 @@ const SACH = [
     hop: ['doi', 'am', 'khoc', 'hyvong', 'candam', 'tinhnguoi', 'chacon', 'me', 'cha', 'ngheo', 'xa', 'xom'],
     chot: 'Có những lời hứa, người ta dành cả đời để giữ.',
     gioi: 'Fantine gửi con gái nhỏ ở một quán trọ rồi đi làm xa. Cô bán mái tóc vàng, bán cả răng để gửi tiền cho con, mà không biết mình đang bị lừa. Có một người đàn ông hứa sẽ đón bé Cosette về cho cô. Nhưng ông đang giấu một bí mật.' },
-  { khoa: 'namxuong', slug: 'nguoi-con-gai-nam-xuong', ten: 'Chuyện người con gái Nam Xương', tg: 'Nguyễn Dữ', dang: false, video: '', link: 'https://s.shopee.vn/80FF4qcFzk', bia: true, cao: 594, nhan: true,
-    tl: ['Văn học Việt Nam', 'Văn học kinh điển'], goi: ['aphu', 'thuyen', 'laohac'],
-    hop: ['khoc', 'nghen', 'nghi', 'dungvoi', 'chacon', 'me', 'hieulam', 'lang', 'nuoc'],
-    chot: 'Một câu nói thật của con, một nỗi oan của mẹ.',
-    gioi: 'Ba năm chồng đi lính, Vũ Nương một mình nuôi con thơ, chăm mẹ chồng tới ngày cuối. Trương Sinh trở về, bé Đản lại kể có một người đàn ông đêm nào cũng đến. Chàng nổi ghen, đuổi vợ khỏi nhà mà giấu không nói lý do. Người đàn ông ấy là ai?' },
   { khoa: 'ngk', slug: 'nha-gia-kim', ten: 'Nhà giả kim', tg: 'Paulo Coelho', dang: false, video: '', link: 'https://s.shopee.vn/8AYfH9bcen', bia: true, cao: 632,
     tl: ['Văn học nước ngoài', 'Tiểu thuyết'], goi: ['khonkho', 'meo', 'demen'],
     hop: ['doi', 'hyvong', 'nghi', 'candam', 'motminh', 'tudo', 'so', 'xa', 'gio'],
