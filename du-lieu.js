@@ -1,6 +1,6 @@
 /* CHỖ SỬA HẰNG NGÀY
    - video: dán link TikTok của truyện vào giữa hai dấu nháy. Để trống là chưa có link.
-   - link:  dán link sách vào đây.
+   - link:  dán link sách trên Shopee vào đây. Sách không có bán thì để trống, nút Link sách tự ẩn.
    - dang:  true là đã đăng video, false là sắp lên.
    - bia:   có ảnh bìa thật thì để hinh/bia-<khoa>.webp (rộng 430) rồi đổi thành true, ghi thêm cao: chiều cao ảnh.
    - nhan:  true khi bìa in tên cả tập, trang sẽ dán thêm nhãn tên truyện.
@@ -21,7 +21,7 @@ const SACH = [
     hop: ['khoc', 'nghen', 'nghi', 'dungvoi', 'chacon', 'me', 'hieulam', 'lang', 'nuoc'],
     chot: 'Một câu nói thật của con, một nỗi oan của mẹ.',
     gioi: 'Ba năm chồng đi lính, Vũ Nương một mình nuôi con thơ, chăm mẹ chồng tới ngày cuối. Trương Sinh trở về, bé Đản lại kể có một người đàn ông đêm nào cũng đến. Chàng nổi ghen, đuổi vợ khỏi nhà mà giấu không nói lý do. Người đàn ông ấy là ai?' },
-  { khoa: 'vonhat', slug: 'vo-nhat', ten: 'Vợ nhặt', tg: 'Kim Lân', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7722345992435059969', link: 'https://s.shopee.vn/2LasKPkxvc', bia: true, cao: 597,
+  { khoa: 'vonhat', slug: 'vo-nhat', ten: 'Vợ nhặt', tg: 'Kim Lân', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7722345992435059969', link: 'https://s.shopee.vn/2LasKPkxvc', bia: true, cao: 596,
     tl: ['Văn học Việt Nam', 'Truyện ngắn Việt Nam'], goi: ['laohac', 'aphu', 'thuyen'],
     hop: ['am', 'hyvong', 'tinhnguoi', 'chacon', 'nuong', 'me', 'ngheo', 'lang', 'xom'],
     chot: 'Giữa lúc đói nhất, người ta vẫn muốn có nhau.',
@@ -41,7 +41,7 @@ const SACH = [
     hop: ['doi', 'hyvong', 'candam', 'tinhnguoi', 'nuong', 'tudo', 'so', 'lang', 'gio'],
     chot: 'Trói được tay chân, không trói được tiếng sáo trong lòng.',
     gioi: 'Mị từng thổi sáo giỏi, trai làng mê, rồi bị bắt về làm dâu gạt nợ nhà thống lý. Nhiều năm sau, cô sống lùi lũi như con rùa nuôi trong xó cửa. Cho tới một đêm mùa đông, cô thấy dòng nước mắt trên má A Phủ, người đang bị trói đứng vào cọc. Mị sẽ làm gì?' },
-  { khoa: 'laohac', slug: 'lao-hac', ten: 'Lão Hạc', tg: 'Nam Cao', dang: false, video: '', link: 'https://s.shopee.vn/2BHS86lbGd', bia: true, cao: 597,
+  { khoa: 'laohac', slug: 'lao-hac', ten: 'Lão Hạc', tg: 'Nam Cao', dang: false, video: '', link: 'https://s.shopee.vn/2BHS86lbGd', bia: true, cao: 607,
     tl: ['Văn học Việt Nam', 'Truyện ngắn Việt Nam'], goi: ['vonhat', 'luoc', 'khonkho'],
     hop: ['khoc', 'nghen', 'tinhnguoi', 'chacon', 'motminh', 'cha', 'ngheo', 'lang', 'loaivat', 'xom'],
     chot: 'Lão khóc, vì đã trót lừa một con chó.',

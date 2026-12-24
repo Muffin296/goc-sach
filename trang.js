@@ -91,8 +91,7 @@ function veKe() {
 function veSach(s) {
   const nutVideo = s.dang && s.video ? `<a class="nut giay" href="${s.video}" target="_blank" rel="noopener">Xem video</a>`
     : `<button class="nut khoa" type="button" disabled>${s.dang ? 'Link video sắp có' : 'Video sắp lên'}</button>`;
-  const nutLink = s.link ? `<a class="nut cam giay" href="${s.link}" target="_blank" rel="noopener sponsored">Link sách</a>`
-    : `<button class="nut khoa" type="button" disabled>Link sách sắp có</button>`;
+  const nutLink = /^https:\/\//.test(s.link || '') ? `<a class="nut cam giay" href="${s.link}" target="_blank" rel="noopener sponsored">Link sách</a>` : '';      // không có bán trên Shopee thì chỉ còn nút video
   $('v-sach').innerHTML = `
   <header class="dau"><button class="tron giay lui" type="button" aria-label="Quay lại">${icon('lui')}</button><a class="ten" href="#trang-dau"><img src="hinh/quyt.webp" alt="">Góc Sách Của Quýt</a><button class="tron giay" type="button" id="chia" aria-label="Chia sẻ">${icon('chia')}</button></header>
   <img class="canh" src="hinh/canh-${s.khoa}.webp" alt="Một cảnh trong video ${s.ten}" width="900" height="477">

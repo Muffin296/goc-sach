@@ -135,6 +135,7 @@ a.giay:active,button.giay:active,.dong:active,.qua:active,.ray a:active,.ba a:ac
 .nut{width:calc(100% - 120*var(--u));margin:0 calc(60*var(--u));min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;border-radius:calc(20*var(--u));background-color:var(--kem);color:var(--muc);font-weight:800;font-size:max(16px,calc(45*var(--u)));line-height:1.3;box-shadow:0 calc(8*var(--u)) calc(14*var(--u)) rgba(10,10,20,.45)}
 .nut svg{width:16px;height:16px}
 .thanh{position:fixed;z-index:7;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,480px);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px calc(40*var(--u)) calc(22px + env(safe-area-inset-bottom));background:var(--cham);box-shadow:0 -4px 14px rgba(10,10,20,.45)}
+.thanh .nut:only-child{grid-column:1/-1}
 .thanh .nut{width:auto;margin:0;justify-content:center;text-align:center;padding:8px 6px}
 .nut.khoa{background:#33485b;color:#c3cfd8;box-shadow:none;border:1.5px dashed #6f8596;font-weight:700;font-size:max(15px,calc(40*var(--u)));cursor:default}
 h3{font-weight:800;font-size:max(17px,calc(47*var(--u)));padding:26px calc(60*var(--u)) 10px}
