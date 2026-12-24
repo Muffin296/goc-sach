@@ -176,10 +176,14 @@ async function layQR() {      // lấy sẵn tệp ảnh để bấm nút là m�
   if (qrTep || !$('luu-qr').href) return;
   try { const b = await (await fetch($('luu-qr').href)).blob(); qrTep = new File([b], $('luu-qr').download, { type: b.type }); } catch {}
 }
-const trongApp = /musical_ly|bytedance|tiktok|trill|fban|fbav|instagram|zalo/i.test(navigator.userAgent), cham = matchMedia('(pointer:coarse)').matches;
-/* đang mở trong app thì mời mở bằng trình duyệt ngoài; đóng rồi thì bảy ngày sau mới nhắc lại */
-if (trongApp && Date.now() - (nho('ngoai').luc || 0) > 6048e5) $('ngoai').hidden = false;
-$('dong-ngoai').onclick = () => { $('ngoai').hidden = true; nho('ngoai', { luc: Date.now() }); };
+/* trình duyệt trong app: tên app có trong userAgent, webview Android ghi "; wv)", webview iPhone và iPad thiếu chữ Safari/ */
+const ua = navigator.userAgent, may = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const trongApp = /musical_ly|musically|bytedance|bytelocale|tiktok|trill|aweme|ttwebview|fban|fbav|fb_iab|messenger|instagram|barcelona|zalo|micromessenger|\bline\/|; wv\)/i.test(ua) || (may && !/Safari\//.test(ua) && !navigator.standalone);
+const cham = matchMedia('(pointer:coarse)').matches;
+/* đang mở trong app thì lần nào vào cũng mời mở bằng trình duyệt ngoài; đóng chỉ ẩn trong lượt xem đó */
+const moiNgoai = () => { $('ngoai').hidden = !trongApp; };
+moiNgoai(); addEventListener('pageshow', e => { if (e.persisted) moiNgoai(); });
+$('dong-ngoai').onclick = () => { $('ngoai').hidden = true; };
 $('luu-qr').addEventListener('click', async e => {
   if (cham && qrTep && navigator.canShare?.({ files: [qrTep] })) { e.preventDefault(); try { await navigator.share({ files: [qrTep] }); } catch (l) { if (l.name !== 'AbortError') bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); } }
   else if (trongApp) { e.preventDefault(); bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); }      // trình duyệt trong app thường chặn tải tệp
