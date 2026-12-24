@@ -26,7 +26,7 @@ const SACH = [
     hop: ['am', 'hyvong', 'tinhnguoi', 'chacon', 'nuong', 'me', 'ngheo', 'lang', 'xom'],
     chot: 'Giữa lúc đói nhất, người ta vẫn muốn có nhau.',
     gioi: 'Năm 1945, cái đói tràn về xóm ngụ cư. Anh Tràng kéo xe thóc thuê, nuôi thân còn chưa xong. Vậy mà sau một câu nói đùa và bốn bát bánh đúc, có người đàn bà theo anh về làm vợ. Trong túp lều rúm ró ấy, bà cụ Tứ sẽ đón con dâu thế nào?' },
-  { khoa: 'thuyen', slug: 'chiec-thuyen-ngoai-xa', ten: 'Chiếc thuyền ngoài xa', tg: 'Nguyễn Minh Châu', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7721979831910468884', link: 'https://s.shopee.vn/2VuIWikKaf', bia: true, cao: 603, nhan: true,
+  { khoa: 'thuyen', slug: 'chiec-thuyen-ngoai-xa', ten: 'Chiếc thuyền ngoài xa', tg: 'Nguyễn Minh Châu', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7721979831910468884', link: '', bia: true, cao: 603, nhan: true,
     tl: ['Văn học Việt Nam', 'Truyện ngắn Việt Nam'], goi: ['aphu', 'vonhat', 'luoc'],
     hop: ['khoc', 'nghen', 'nghi', 'dungvoi', 'chacon', 'me', 'ngheo', 'nuoc'],
     chot: 'Nhìn từ xa thì đẹp, lại gần mới thấy một đời người.',
