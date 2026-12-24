@@ -20,9 +20,6 @@ const tiLe = s => `style="--r:${s.bia ? (430 / s.cao).toFixed(4) : .7}"`;
 const biaKe = s => { const b = anhBia(s, '', true); return s.nhan ? `<span class="co-nhan">${b}<b>${s.ten}</b></span>` : b; };   // sách bày trên kệ
 
 /* ---------- vẽ sẵn các phần cố định ---------- */
-$('cac-hang').innerHTML = HANG.map(h => `
-  <div class="hang giay"><a class="ten-hang" href="${linkNhom(h.ten)}" aria-label="Xem hết ${h.ten}"><h2>${h.ten}</h2><span class="mui">${icon('toi')}</span></a>
-  <div class="ray">${h.sach.map(k => `<a ${tiLe(theo(k))} href="#${theo(k).slug}" aria-label="${theo(k).ten}">${biaKe(theo(k)).replace(' src="hinh/bia-', ' data-src="hinh/bia-')}</a>`).join('')}</div></div><div class="van giay"></div>`).join('');
 $('day-nha').innerHTML = [het, ...coSach].map(n => `<a class="vien giay kem" href="${linkNhom(n)}">${n === het ? 'Tất cả truyện' : n}${dem(n)}</a>`).join('');
 
 /* ---------- danh sách, tìm, lọc ---------- */
@@ -31,7 +28,7 @@ function veDanhSach() {
   const q = bo($('tim').value).split(' ').filter(Boolean);
   const ds = SACH.filter(s => trongNhom(s, loc) && q.every(w => bo(s.ten + ' ' + s.tg).includes(w)));
   $('xoa-tim').hidden = !$('tim').value;
-  $('day-loc').innerHTML = nhom.map(n => `<button type="button" class="vien giay${n === loc ? ' chon' : ''}" aria-pressed="${n === loc}" data-n="${n}">${n}${dem(n)}</button>`).join('');
+  $('day-loc').innerHTML = nhom.filter(n => n === loc || SACH.some(s => trongNhom(s, n))).map(n => `<button type="button" class="vien giay${n === loc ? ' chon' : ''}" aria-pressed="${n === loc}" data-n="${n}">${n}${dem(n)}</button>`).join('');
   $('ds').innerHTML = ds.map(s => `<a class="dong giay" href="#${s.slug}">${bia(s, 'nho', true)}<span class="chu"><b>${s.ten}</b><span>${s.tg}</span>${s.dang ? '' : `<i>${sap}</i>`}</span><span class="mui">${icon('toi')}</span></a>`).join('')
     || `<div class="khong"><p>Quýt chưa kể truyện này.</p><a class="nut cam giay" href="#thu-gui-quyt" id="xin-ke">Gửi thư cho Quýt${icon('toi')}</a></div>`;
 }
@@ -75,14 +72,20 @@ function choLuot(o) {
 }
 const xemHang = () => cacHang.forEach(f => f());
 addEventListener('resize', xemHang); addEventListener('load', xemHang);
-document.querySelectorAll('.day,.ray').forEach(choLuot);
+document.querySelectorAll('.day').forEach(choLuot);
 /* bìa trên kệ để data-src: màn đang ẩn thì không tải; kệ hiện ra thì tải các bìa đang thấy và trước hơn nửa kệ, lướt tới là có sẵn */
 const taiBia = o => o.querySelectorAll('img[data-src]').forEach(a => { a.loading = 'eager'; a.src = a.dataset.src; a.removeAttribute('data-src'); });
-document.querySelectorAll('.ray').forEach(o => {
-  if (!('IntersectionObserver' in window)) return taiBia(o);
-  const canh = new IntersectionObserver(ds => ds.forEach(x => { if (x.isIntersecting) { taiBia(x.target); canh.unobserve(x.target); } }), { root: o, rootMargin: '0px 60% 0px 60%' });
-  for (const a of o.children) canh.observe(a);
-});
+function veKe() {
+  $('cac-hang').innerHTML = HANG().map(h => `
+  <div class="hang giay"><a class="ten-hang" href="${linkNhom(h.ten)}" aria-label="Xem hết ${h.ten}"><h2>${h.ten}</h2><span class="mui">${icon('toi')}</span></a>
+  <div class="ray">${h.sach.map(k => `<a ${tiLe(theo(k))} href="#${theo(k).slug}" aria-label="${theo(k).ten}">${biaKe(theo(k)).replace(' src="hinh/bia-', ' data-src="hinh/bia-')}</a>`).join('')}</div></div><div class="van giay"></div>`).join('');
+  document.querySelectorAll('.ray').forEach(choLuot);
+  document.querySelectorAll('.ray').forEach(o => {
+    if (!('IntersectionObserver' in window)) return taiBia(o);
+    const canh = new IntersectionObserver(ds => ds.forEach(x => { if (x.isIntersecting) { taiBia(x.target); canh.unobserve(x.target); } }), { root: o, rootMargin: '0px 60% 0px 60%' });
+    for (const a of o.children) canh.observe(a);
+  });
+}
 
 /* ---------- trang một cuốn ---------- */
 function veSach(s) {
@@ -219,7 +222,46 @@ function hien(h) {
   $('bao').className = ''; document.title = s ? s.ten + ' | Góc Sách Của Quýt' : 'Góc Sách Của Quýt';
   scrollTo(0, quay ? cho[h] || 0 : 0); xemHang();
 }
+/* ---------- link video lấy từ Google Sheet của Quýt ---------- */
+function sachLink(t) {      // chỉ nhận link video TikTok, ghép lại từ phần đã khớp nên chữ lạ trong ô không lọt lên trang
+  const m = /https:\/\/(?:(?:www|m)\.)?tiktok\.com\/(@[\w.-]+)\/(video|photo)\/(\d{8,25})/i.exec(t); if (m) return `https://www.tiktok.com/${m[1]}/${m[2]}/${m[3]}`;
+  const n = /https:\/\/(vt|vm)\.tiktok\.com\/(\w{4,20})|https:\/\/(?:www\.)?tiktok\.com\/t\/(\w{4,20})/i.exec(t);
+  return n ? (n[3] ? `https://www.tiktok.com/t/${n[3]}/` : `https://${n[1].toLowerCase()}.tiktok.com/${n[2]}/`) : '';
+}
+function docCSV(t) {
+  const ra = [[]]; let o = '', trong = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (trong) { if (c === '"') { if (t[i + 1] === '"') { o += c; i++; } else trong = false; } else o += c; }
+    else if (c === '"') trong = true;
+    else if (c === ',' || c === '\n') { ra[ra.length - 1].push(o); o = ''; if (c === '\n') ra.push([]); }
+    else if (c !== '\r') o += c;
+  }
+  ra[ra.length - 1].push(o); return ra;
+}
+const soVideo = v => (/\/(\d+)$/.exec(v) || [, '9'.repeat(26)])[1].padStart(26, '0');      // số càng lớn đăng càng sau; link rút gọn coi như mới nhất
+function ganLink(bang) {      // bang: { tên bỏ dấu: link hoặc '' }; trả về các cuốn có đổi
+  const doi = SACH.filter(s => {
+    const v = bang[bo(s.ten)]; if (typeof v !== 'string' || (v && sachLink(v) !== v) || (v === s.video && !!v === s.dang)) return false;
+    s.video = v; s.dang = !!v; return true;
+  });
+  SACH.sort((a, b) => b.dang - a.dang || (a.dang ? (soVideo(a.video) < soVideo(b.video)) - (soVideo(a.video) > soVideo(b.video)) : 0));
+  return doi;
+}
+let lucDoc = 0;
+async function docSheet() {
+  if (!LINK_VIDEO || Date.now() - lucDoc < 60000) return; lucDoc = Date.now();
+  const ngat = new AbortController(), gio = setTimeout(() => ngat.abort(), 10000);
+  try {
+    const r = await fetch(LINK_VIDEO, { credentials: 'omit', cache: 'no-store', signal: ngat.signal }); if (!r.ok) return;
+    const [dau, ...dong] = docCSV(await r.text()); if (bo(dau[0] || '') !== 'ten truyen') return;
+    const bang = {}; for (const [ten, link = ''] of dong) { const v = sachLink(link); if (bo(ten) && (v || !link.trim())) bang[bo(ten)] = v; }      // ô có chữ khác link TikTok thì bỏ qua, giữ như cũ
+    nho('video', bang); const doi = ganLink(bang); if (!doi.length) return;
+    veKe(); if (!$('v-tat-ca').hidden) veDanhSach(); const dang = doi.find(s => s.slug === duong[duong.length - 1]); if (dang) veSach(dang); xemHang();
+  } catch {} finally { clearTimeout(gio); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) docSheet(); });
 const doc = () => hien(decodeURIComponent(location.hash.slice(1)));
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-addEventListener('hashchange', doc); doc();
+addEventListener('hashchange', doc); ganLink(nho('video')); veKe(); doc(); docSheet();      // lần trước đọc được gì thì hiện ngay, rồi hỏi Sheet xem có gì mới
 }

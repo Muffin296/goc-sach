@@ -8,6 +8,7 @@
    Thứ tự trong danh sách này là thứ tự mới lên trước. */
 const DIA_CHI = '';   // để trống: link chia sẻ tự lấy theo địa chỉ trang đang mở
 
+const LINK_VIDEO = 'https://docs.google.com/spreadsheets/d/1iGryLh8NKQptZkFpKbL8T2kVhSY_xqYjle57jIHBB8U/gviz/tq?tqx=out:csv&headers=1&gid=408779795&range=A:B';   // Google Sheet Quýt tự dán link video: có link thì truyện sang Đã lên video, ô trống là Sắp lên video. video và dang ở dưới chỉ dùng khi không đọc được Sheet
 const LINK_THU = 'https://docs.google.com/forms/d/e/1FAIpQLSc8WtiUqg_uzd54izwqaVAxXqq6ie33OZXW9_BrkYzzl6qdMQ/viewform';   // link Google Form nhận thư. Người xem điền ngay trên trang, trang gửi vào form này. Để trống là hòm thư chưa mở
 const O_THU = { ten: 'entry.1458586797', truyen: 'entry.281009302', loi: 'entry.943704455' };   // mã ba câu trong form (entry.số), đổi form thì đổi theo
 const LIEN_HE = 'buinguyenmphuc296@gmail.com';   // mail ở nút Liên hệ cuối trang đầu, để trống thì ẩn nút
@@ -70,8 +71,8 @@ const SACH = [
 /* thứ tự nút thể loại; thể loại chưa có sách thì trang tự ẩn */
 const THE_LOAI = ['Văn học Việt Nam', 'Văn học nước ngoài', 'Truyện ngắn Việt Nam', 'Tiểu thuyết', 'Văn học thiếu nhi', 'Văn học kinh điển', 'Trinh thám', 'Hồi ký', 'Kỹ năng', 'Tâm lý', 'Kinh doanh'];
 
-/* các hàng kệ ở trang đầu: tự chia theo dang, đổi false thành true là sách tự sang hàng trên */
-const HANG = [
+/* các hàng kệ ở trang đầu: tự chia theo dang */
+const HANG = () => [
   { ten: 'Đã lên video', sach: SACH.filter(s => s.dang).map(s => s.khoa) },
   { ten: 'Sắp lên video', sach: SACH.filter(s => !s.dang).map(s => s.khoa) },
 ].filter(h => h.sach.length);
