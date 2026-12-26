@@ -4,6 +4,7 @@ const theo = k => SACH.find(s => s.khoa === k);
 const slug = t => bo(t).replace(/ /g, '-');
 function bo(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/ +/g, ' ').trim(); }
 const icon = i => `<svg aria-hidden="true"><use href="#i-${i}"/></svg>`;
+const ghi = (viec, s) => { try { window.gtag?.('event', viec, s ? { ten_sach: s.ten } : {}); } catch {} };      // báo Google Analytics, chỉ gửi tên sách trên kệ, không gửi gì người xem gõ
 const sap = 'Sắp lên video', da = 'Đã lên video', het = 'Tất cả';
 const coSach = THE_LOAI.filter(t => SACH.some(s => s.tl.includes(t)));
 const nhom = [het, da, sap, ...coSach];
@@ -89,9 +90,9 @@ function veKe() {
 
 /* ---------- trang một cuốn ---------- */
 function veSach(s) {
-  const nutVideo = s.dang && s.video ? `<a class="nut giay" href="${s.video}" target="_blank" rel="noopener">Xem video</a>`
+  const nutVideo = s.dang && s.video ? `<a class="nut giay" data-ghi="bam_xem_video" href="${s.video}" target="_blank" rel="noopener">Xem video</a>`
     : `<button class="nut khoa" type="button" disabled>${s.dang ? 'Link video sắp có' : 'Video sắp lên'}</button>`;
-  const nutLink = /^https:\/\//.test(s.link || '') ? `<a class="nut cam giay" href="${s.link}" target="_blank" rel="noopener sponsored">Link sách</a>` : '';      // không có bán trên Shopee thì chỉ còn nút video
+  const nutLink = /^https:\/\//.test(s.link || '') ? `<a class="nut cam giay" data-ghi="bam_link_sach" href="${s.link}" target="_blank" rel="noopener sponsored">Link sách</a>` : '';      // không có bán trên Shopee thì chỉ còn nút video
   $('v-sach').innerHTML = `
   <header class="dau"><button class="tron giay lui" type="button" aria-label="Quay lại">${icon('lui')}</button><a class="ten" href="#trang-dau"><img src="hinh/quyt.webp" alt="">Góc Sách Của Quýt</a><button class="tron giay" type="button" id="chia" aria-label="Chia sẻ">${icon('chia')}</button></header>
   <img class="canh" src="hinh/canh-${s.khoa}.webp" alt="Một cảnh trong video ${s.ten}" width="900" height="477">
@@ -103,6 +104,7 @@ function veSach(s) {
   <div class="thanh">${nutVideo}${nutLink}</div>`;
   $('chia').onclick = () => chiaSe(s);
 }
+$('v-sach').addEventListener('click', e => { const a = e.target.closest('[data-ghi]'); if (a) ghi(a.dataset.ghi, SACH.find(s => s.slug === duong[duong.length - 1])); });
 async function chiaSe(s) {
   const trongKhung = self !== top, goc = DIA_CHI && (trongKhung || location.protocol === 'file:') ? DIA_CHI : location.href.split('#')[0], url = goc + '#' + s.slug;
   if (navigator.share && !trongKhung) { try { await navigator.share({ title: s.ten + ', ' + s.tg, url }); } catch {} return; }
@@ -133,7 +135,7 @@ function veHoi() {
       ${c.chon.map((l, k) => `<button class="nut giay" type="button" data-k="${k}">${l[0]}${icon('toi')}</button>`).join('')}
       <button class="chu-nut" type="button" data-lui${i ? '' : ' disabled'}>Câu trước</button></div>`;
   } else {
-    const chon = tra.map((k, j) => bo3[j].chon[k]); kq = kq || chamDiem(chon.map(l => l[1]));
+    const chon = tra.map((k, j) => bo3[j].chon[k]); if (!kq) { kq = chamDiem(chon.map(l => l[1])); ghi('choi_xong'); }
     const [s, ...khac] = kq;
     $('hoi').innerHTML = `<div class="cau"><div class="ket"><img class="no" src="hinh/no.webp" alt="" width="860" height="325">${bia(s)}</div>
       <h2 class="ten-ket">${dinh(s.ten)}</h2><p class="ly">${dinh(chon.find(l => coHop(s, l[1]))[2])}</p>
@@ -160,7 +162,7 @@ $('thu').addEventListener('submit', async e => {
   dangGui = nut.disabled = true; o.textContent = 'Đang gửi thư...';
   try {      // Google không cho trang khác đọc câu trả lời, nên chỉ biết là thư đã đi hay mạng bị đứt
     await fetch(goc + '/formResponse', { method: 'POST', mode: 'no-cors', body: thu });
-    $('thu').reset(); o.textContent = 'Thư đã gửi đi. Cảm ơn bạn nhé!';
+    ghi('gui_thu'); $('thu').reset(); o.textContent = 'Thư đã gửi đi. Cảm ơn bạn nhé!';
   } catch { o.innerHTML = `Thư chưa gửi được. <a href="${goc}/viewform?usp=pp_url&${thu.toString().replace(/&/g, '&amp;')}" target="_blank" rel="noopener">Gửi bằng Google Form</a>`; }
   dangGui = nut.disabled = false;
 });
@@ -210,7 +212,7 @@ function hien(h) {
   const quay = duong[duong.length - 2] === h; if (quay) duong.pop(); else duong.push(h);
   const s = SACH.find(x => x.slug === h), n = nhom.find(x => linkNhom(x) === '#' + h);
   const v = s ? 'sach' : n ? 'tat-ca' : h === 'hom-nay-doc-gi' ? 'quyt' : h === 'thu-gui-quyt' ? 'thu' : h === 'moi-quyt' && MOI_QUYT ? 'moi' : 'nha';
-  if (s) veSach(s);
+  if (s) { veSach(s); if (!quay) ghi('mo_sach', s); }
   if (n) { if (!quay && n !== het) $('tim').value = ''; loc = n; veDanhSach(); }
   if (v === 'quyt') { if (!quay || !bo3.length) rutCau(); veHoi(); for (const i of ['boc-2', 'boc-3', 'no']) new Image().src = `hinh/${i}.webp`; }
   if (v === 'moi') { if (!$('qr').src) { timQR(); } layQR(); }
