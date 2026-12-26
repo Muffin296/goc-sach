@@ -17,7 +17,7 @@ const ANH_QR = ['hinh/ma-qr.jpg', 'hinh/ma-qr.png', 'hinh/ma-qr.jpeg'];   // th�
 
 const SACH = [
   { khoa: 'namxuong', slug: 'nguoi-con-gai-nam-xuong', ten: 'Chuyện người con gái Nam Xương', tg: 'Nguyễn Dữ', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7722756433275669761', link: 'https://s.shopee.vn/80FF4qcFzk', bia: true, cao: 594, nhan: true,
-    tl: ['Văn học Việt Nam', 'Văn học kinh điển'], goi: ['aphu', 'thuyen', 'laohac'],
+    tl: ['Văn học Việt Nam', 'Văn học kinh điển'], goi: ['kieu', 'aphu', 'thuyen'],
     hop: ['khoc', 'nghen', 'nghi', 'dungvoi', 'chacon', 'me', 'hieulam', 'lang', 'nuoc'],
     chot: 'Một câu nói thật của con, một nỗi oan của mẹ.',
     gioi: 'Ba năm chồng đi lính, Vũ Nương một mình nuôi con thơ, chăm mẹ chồng tới ngày cuối. Trương Sinh trở về, bé Đản lại kể có một người đàn ông đêm nào cũng đến. Chàng nổi ghen, đuổi vợ khỏi nhà mà giấu không nói lý do. Người đàn ông ấy là ai?' },
@@ -46,6 +46,11 @@ const SACH = [
     hop: ['khoc', 'nghen', 'tinhnguoi', 'chacon', 'motminh', 'cha', 'ngheo', 'lang', 'loaivat', 'xom'],
     chot: 'Lão khóc, vì đã trót lừa một con chó.',
     gioi: 'Con trai đi làm phu đồn điền, lão Hạc chỉ còn cậu Vàng, con chó anh để lại. Ốm một trận, mất mùa một vụ, lão đành bán nó rồi khóc như một đứa trẻ. Có tiền trong tay, lão vẫn chỉ ăn khoai, ăn củ chuối qua ngày. Lão nhịn như thế vì ai?' },
+  { khoa: 'kieu', slug: 'truyen-kieu', ten: 'Truyện Kiều', tg: 'Nguyễn Du', dang: false, video: '', link: 'https://s.shopee.vn/A00NZTthG2', bia: true, cao: 670,
+    tl: ['Văn học Việt Nam', 'Văn học kinh điển'], goi: ['namxuong', 'aphu', 'khonkho'],
+    hop: ['khoc', 'nghen', 'nghi', 'tinhnguoi', 'chacon', 'cha', 'xa', 'nuoc'],
+    chot: 'Mười lăm năm lưu lạc, một lời thề vẫn chưa cũ.',
+    gioi: 'Dưới một đêm trăng, Thúy Kiều và Kim Trọng thề sẽ ở bên nhau trọn đời. Chàng vừa về quê chịu tang, nhà Kiều gặp nạn, cha và em trai bị bắt. Cô chị cả đành bán mình lấy tiền cứu cha, rồi nhờ em gái giữ giúp lời thề. Đi qua ngần ấy sóng gió, nàng còn đường nào để về?' },
   { khoa: 'chipheo', slug: 'chi-pheo', ten: 'Chí Phèo', tg: 'Nam Cao', dang: false, video: '', link: 'https://s.shopee.vn/AUweAOrnF7', bia: true, cao: 649,
     tl: ['Văn học Việt Nam', 'Truyện ngắn Việt Nam'], goi: ['laohac', 'vonhat', 'aphu'],
     hop: ['khoc', 'nghen', 'nghi', 'tinhnguoi', 'motminh', 'ngheo', 'lang', 'xom'],
