@@ -16,6 +16,11 @@ const MOI_QUYT = true;   // true là hiện dòng "Mời Quýt vài quả quýt"
 const ANH_QR = ['hinh/ma-qr.jpg', 'hinh/ma-qr.png', 'hinh/ma-qr.jpeg'];   // thả ảnh mã QR vào hinh/ với một trong ba tên này; chưa có ảnh thì trang tự ẩn mục mời quýt
 
 const SACH = [
+  { khoa: 'demen', slug: 'de-men-phieu-luu-ky', ten: 'Dế Mèn phiêu lưu ký', tg: 'Tô Hoài', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7723556771997977862', link: 'https://s.shopee.vn/8VBVflaLyt', bia: true, cao: 632,
+    tl: ['Văn học Việt Nam', 'Văn học thiếu nhi'], goi: ['meo', 'ngk', 'laohac'],
+    hop: ['doi', 'nghen', 'nghi', 'dungvoi', 'motminh', 'tudo', 'loaivat'],
+    chot: 'Một câu hát trêu cho vui, một bài học nhớ cả đời.',
+    gioi: 'Dế Mèn trẻ khỏe, đôi càng mẫm bóng, cứ tưởng mình sắp đứng đầu thiên hạ. Sát vách là Dế Choắt gầy gò, hay bị Mèn chê bai. Một hôm, Mèn hát trêu chị Cốc rồi chui tọt vào hang. Ngoài kia, chỉ còn Choắt đang loay hoay trước cửa.' },
   { khoa: 'namxuong', slug: 'nguoi-con-gai-nam-xuong', ten: 'Chuyện người con gái Nam Xương', tg: 'Nguyễn Dữ', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7722756433275669761', link: 'https://s.shopee.vn/80FF4qcFzk', bia: true, cao: 594, nhan: true,
     tl: ['Văn học Việt Nam', 'Văn học kinh điển'], goi: ['kieu', 'aphu', 'thuyen'],
     hop: ['khoc', 'nghen', 'nghi', 'dungvoi', 'chacon', 'me', 'hieulam', 'lang', 'nuoc'],
@@ -46,6 +51,16 @@ const SACH = [
     hop: ['khoc', 'nghen', 'tinhnguoi', 'chacon', 'motminh', 'cha', 'ngheo', 'lang', 'loaivat', 'xom'],
     chot: 'Lão khóc, vì đã trót lừa một con chó.',
     gioi: 'Con trai đi làm phu đồn điền, lão Hạc chỉ còn cậu Vàng, con chó anh để lại. Ốm một trận, mất mùa một vụ, lão đành bán nó rồi khóc như một đứa trẻ. Có tiền trong tay, lão vẫn chỉ ăn khoai, ăn củ chuối qua ngày. Lão nhịn như thế vì ai?' },
+  { khoa: 'doithua', slug: 'doi-thua', ten: 'Đời thừa', tg: 'Nam Cao', dang: false, video: '', link: '', bia: true, cao: 666,
+    tl: ['Văn học Việt Nam', 'Truyện ngắn Việt Nam'], goi: ['laohac', 'chipheo', 'tatden'],
+    hop: ['khoc', 'nghen', 'nghi', 'dungvoi', 'chacon', 'nuong', 'cha', 'ngheo'],
+    chot: 'Giấc mơ lớn nhất đời anh, thua một bữa cơm của vợ con.',
+    gioi: 'Hộ mơ viết được một cuốn sách để đời. Thấy cô Từ bị bỏ rơi cùng đứa con mới đẻ, anh đón về nuôi, rồi cưới cô làm vợ. Con đông, nhà túng, anh phải viết vội lấy tiền, càng viết càng khinh chính mình. Mỗi lần say về, anh lại trút hết lên vợ con. Người từng cứu Từ, sao giờ lại làm cô khổ?' },
+  { khoa: 'tatden', slug: 'tat-den', ten: 'Tắt đèn', tg: 'Ngô Tất Tố', dang: false, video: '', link: '', bia: true, cao: 698,
+    tl: ['Văn học Việt Nam', 'Tiểu thuyết', 'Văn học kinh điển'], goi: ['laohac', 'vonhat', 'chipheo'],
+    hop: ['khoc', 'nghen', 'candam', 'tinhnguoi', 'chacon', 'me', 'ngheo', 'lang', 'xom'],
+    chot: 'Người chết vẫn phải nộp sưu, người sống còn gì để bán?',
+    gioi: 'Mùa sưu thuế, anh Dậu đang ốm vẫn bị bắt trói vì nhà không đủ tiền nộp. Chị Dậu bán khoai, bán chó, rồi phải đem cả cái Tý sang nhà Nghị Quế. Vừa lo xong phần chồng, chị lại bị đòi thêm một suất nữa, cho người em chồng đã mất. Bị dồn tới đường cùng, người đàn bà hiền lành ấy sẽ làm gì?' },
   { khoa: 'kieu', slug: 'truyen-kieu', ten: 'Truyện Kiều', tg: 'Nguyễn Du', dang: false, video: '', link: 'https://s.shopee.vn/A00NZTthG2', bia: true, cao: 670,
     tl: ['Văn học Việt Nam', 'Văn học kinh điển'], goi: ['namxuong', 'aphu', 'khonkho'],
     hop: ['khoc', 'nghen', 'nghi', 'tinhnguoi', 'chacon', 'cha', 'xa', 'nuoc'],
@@ -76,11 +91,6 @@ const SACH = [
     hop: ['am', 'hyvong', 'candam', 'tinhnguoi', 'nuong', 'so', 'xa', 'loaivat', 'nuoc'],
     chot: 'Mèo không có cánh, vẫn hứa dạy một chú chim biết bay.',
     gioi: 'Cô hải âu Kengah dính váng dầu, rơi xuống ban công nhà Zorba, một con mèo mun to béo. Cô xin Zorba hứa ba điều: đừng ăn quả trứng, chăm nó tới ngày nở, và dạy chim non biết bay. Zorba gật đầu. Nhưng một con mèo thì dạy bay bằng cách nào?' },
-  { khoa: 'demen', slug: 'de-men-phieu-luu-ky', ten: 'Dế Mèn phiêu lưu ký', tg: 'Tô Hoài', dang: false, video: '', link: 'https://s.shopee.vn/8VBVflaLyt', bia: true, cao: 632,
-    tl: ['Văn học Việt Nam', 'Văn học thiếu nhi'], goi: ['meo', 'ngk', 'laohac'],
-    hop: ['doi', 'nghen', 'nghi', 'dungvoi', 'motminh', 'tudo', 'loaivat'],
-    chot: 'Một câu hát trêu cho vui, một bài học nhớ cả đời.',
-    gioi: 'Dế Mèn trẻ khỏe, đôi càng mẫm bóng, cứ tưởng mình sắp đứng đầu thiên hạ. Sát vách là Dế Choắt gầy gò, hay bị Mèn chê bai. Một hôm, Mèn hát trêu chị Cốc rồi chui tọt vào hang. Ngoài kia, chỉ còn Choắt đang loay hoay trước cửa.' },
 ];
 
 /* thứ tự nút thể loại; thể loại chưa có sách thì trang tự ẩn */
