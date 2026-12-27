@@ -66,7 +66,7 @@ const SACH = [
     hop: ['doi', 'am', 'hyvong', 'nghi', 'candam', 'dungvoi', 'chacon', 'tudo', 'hieulam', 'xa'],
     chot: 'Có người phải ghét nhầm một lần, mới học được cách nhìn lại.',
     gioi: 'Giữa buổi khiêu vũ, anh Darcy giàu có chê Elizabeth chưa đủ đẹp để mời nhảy, và cô nghe trọn từng chữ. Từ hôm đó, ai nói xấu anh cô cũng tin. Nửa năm sau, chính anh lại đứng trước mặt cô, xin cô làm vợ. Cô từ chối thẳng. Sáng hôm sau, anh đưa cô một lá thư. Trong thư viết gì mà cô đọc đi đọc lại?' },
-  { khoa: 'namiya', slug: 'dieu-ky-dieu-cua-tiem-tap-hoa-namiya', ten: 'Điều kỳ diệu của tiệm tạp hóa Namiya', tg: 'Higashino Keigo', dang: false, video: '', link: '', bia: true, cao: 631,
+  { khoa: 'namiya', slug: 'dieu-ky-dieu-cua-tiem-tap-hoa-namiya', ten: 'Điều kỳ diệu của tiệm tạp hóa Namiya', tg: 'Higashino Keigo', dang: false, video: '', link: 'https://s.shopee.vn/2gDoD1Yvqd', bia: true, cao: 631,
     tl: ['Văn học nước ngoài', 'Tiểu thuyết'], goi: ['htb', 'ngk', 'khonkho'],
     hop: ['doi', 'am', 'hyvong', 'nghi', 'tinhnguoi', 'candam', 'motminh', 'nuong', 'tudo', 'xa', 'xom'],
     chot: 'Có những lá thư, chỉ cần được đọc hết là đủ.',
