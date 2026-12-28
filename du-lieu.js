@@ -16,6 +16,16 @@ const MOI_QUYT = true;   // true là hiện dòng "Mời Quýt vài quả quýt"
 const ANH_QR = ['hinh/ma-qr.jpg', 'hinh/ma-qr.png', 'hinh/ma-qr.jpeg'];   // thả ảnh mã QR vào hinh/ với một trong ba tên này; chưa có ảnh thì trang tự ẩn mục mời quýt
 
 const SACH = [
+  { khoa: 'khonkho', slug: 'nhung-nguoi-khon-kho', ten: 'Những người khốn khổ', tg: 'Victor Hugo', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7724317262756252948', link: 'https://s.shopee.vn/1gLBXBnVHY', bia: true, cao: 652,
+    tl: ['Văn học nước ngoài', 'Tiểu thuyết', 'Văn học kinh điển'], goi: ['ngk', 'luoc', 'meo'],
+    hop: ['doi', 'am', 'khoc', 'hyvong', 'candam', 'tinhnguoi', 'chacon', 'me', 'cha', 'ngheo', 'xa', 'xom'],
+    chot: 'Có những lời hứa, người ta dành cả đời để giữ.',
+    gioi: 'Fantine gửi con gái nhỏ ở một quán trọ rồi đi làm xa. Cô bán mái tóc vàng, bán cả răng để gửi tiền cho con, mà không biết mình đang bị lừa. Có một người đàn ông hứa sẽ đón bé Cosette về cho cô. Nhưng ông đang giấu một bí mật.' },
+  { khoa: 'meo', slug: 'con-meo-day-hai-au-bay', ten: 'Chuyện con mèo dạy hải âu bay', tg: 'Luis Sepúlveda', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7723946611058937094', link: 'https://s.shopee.vn/8Ks5TSazJq', bia: true, cao: 579,
+    tl: ['Văn học nước ngoài', 'Văn học thiếu nhi'], goi: ['htb', 'demen', 'ngk'],
+    hop: ['am', 'hyvong', 'candam', 'tinhnguoi', 'nuong', 'so', 'xa', 'loaivat', 'nuoc'],
+    chot: 'Mèo không có cánh, vẫn hứa dạy một chú chim biết bay.',
+    gioi: 'Cô hải âu Kengah dính váng dầu, rơi xuống ban công nhà Zorba, một con mèo mun to béo. Cô xin Zorba hứa ba điều: đừng ăn quả trứng, chăm nó tới ngày nở, và dạy chim non biết bay. Zorba gật đầu. Nhưng một con mèo thì dạy bay bằng cách nào?' },
   { khoa: 'tatden', slug: 'tat-den', ten: 'Tắt đèn', tg: 'Ngô Tất Tố', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7723836624982904085', link: 'https://s.shopee.vn/8VBaEJtvC2', bia: true, cao: 588,
     tl: ['Văn học Việt Nam', 'Tiểu thuyết', 'Văn học kinh điển'], goi: ['laohac', 'vonhat', 'chipheo'],
     hop: ['khoc', 'nghen', 'candam', 'tinhnguoi', 'chacon', 'me', 'ngheo', 'lang', 'xom'],
@@ -106,21 +116,11 @@ const SACH = [
     hop: ['am', 'nghen', 'nghi', 'dungvoi', 'nuong', 'motminh', 'xa', 'loaivat', 'gio'],
     chot: 'Có một bông hồng, phải đi thật xa mới biết là mình thương.',
     gioi: 'Máy bay hỏng giữa sa mạc, viên phi công bị đánh thức bởi một cậu bé đòi vẽ cho mình con cừu. Cậu đến từ một hành tinh nhỏ xíu, nơi có một bông hồng hay làm nũng mà cậu đã giận dỗi bỏ lại. Qua nhiều hành tinh, cậu gặp một con cáo. Con cáo đã nói gì để cậu nhớ bông hồng đến thế?' },
-  { khoa: 'khonkho', slug: 'nhung-nguoi-khon-kho', ten: 'Những người khốn khổ', tg: 'Victor Hugo', dang: false, video: '', link: 'https://s.shopee.vn/1gLBXBnVHY', bia: true, cao: 652,
-    tl: ['Văn học nước ngoài', 'Tiểu thuyết', 'Văn học kinh điển'], goi: ['ngk', 'luoc', 'meo'],
-    hop: ['doi', 'am', 'khoc', 'hyvong', 'candam', 'tinhnguoi', 'chacon', 'me', 'cha', 'ngheo', 'xa', 'xom'],
-    chot: 'Có những lời hứa, người ta dành cả đời để giữ.',
-    gioi: 'Fantine gửi con gái nhỏ ở một quán trọ rồi đi làm xa. Cô bán mái tóc vàng, bán cả răng để gửi tiền cho con, mà không biết mình đang bị lừa. Có một người đàn ông hứa sẽ đón bé Cosette về cho cô. Nhưng ông đang giấu một bí mật.' },
   { khoa: 'ngk', slug: 'nha-gia-kim', ten: 'Nhà giả kim', tg: 'Paulo Coelho', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7723104715554229505', link: 'https://s.shopee.vn/8AYfH9bcen', bia: true, cao: 632,
     tl: ['Văn học nước ngoài', 'Tiểu thuyết'], goi: ['khonkho', 'meo', 'demen'],
     hop: ['doi', 'hyvong', 'nghi', 'candam', 'motminh', 'tudo', 'so', 'xa', 'gio'],
     chot: 'Có những giấc mơ cứ gọi mãi, cho tới khi mình chịu lên đường.',
     gioi: 'Hai lần liền, cậu chăn cừu Santiago mơ thấy một kho báu chờ mình ở kim tự tháp Ai Cập. Cậu bán đàn cừu, vượt biển sang châu Phi, rồi bị lừa sạch tiền ngay ngày đầu tiên. Trước mặt là sa mạc, sau lưng là quê nhà. Cậu sẽ đi tiếp hay quay về?' },
-  { khoa: 'meo', slug: 'con-meo-day-hai-au-bay', ten: 'Chuyện con mèo dạy hải âu bay', tg: 'Luis Sepúlveda', dang: false, video: '', link: 'https://s.shopee.vn/8Ks5TSazJq', bia: true, cao: 579,
-    tl: ['Văn học nước ngoài', 'Văn học thiếu nhi'], goi: ['htb', 'demen', 'ngk'],
-    hop: ['am', 'hyvong', 'candam', 'tinhnguoi', 'nuong', 'so', 'xa', 'loaivat', 'nuoc'],
-    chot: 'Mèo không có cánh, vẫn hứa dạy một chú chim biết bay.',
-    gioi: 'Cô hải âu Kengah dính váng dầu, rơi xuống ban công nhà Zorba, một con mèo mun to béo. Cô xin Zorba hứa ba điều: đừng ăn quả trứng, chăm nó tới ngày nở, và dạy chim non biết bay. Zorba gật đầu. Nhưng một con mèo thì dạy bay bằng cách nào?' },
 ];
 
 /* thứ tự nút thể loại; thể loại chưa có sách thì trang tự ẩn */
