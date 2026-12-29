@@ -16,6 +16,11 @@ const MOI_QUYT = true;   // true là hiện dòng "Mời Quýt vài quả quýt"
 const ANH_QR = ['hinh/ma-qr.jpg', 'hinh/ma-qr.png', 'hinh/ma-qr.jpeg'];   // thả ảnh mã QR vào hinh/ với một trong ba tên này; chưa có ảnh thì trang tự ẩn mục mời quýt
 
 const SACH = [
+  { khoa: 'kieu', slug: 'truyen-kieu', ten: 'Truyện Kiều', tg: 'Nguyễn Du', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7724577349815127302', link: 'https://s.shopee.vn/A00NZTthG2', bia: true, cao: 670,
+    tl: ['Văn học Việt Nam', 'Văn học kinh điển'], goi: ['namxuong', 'aphu', 'khonkho'],
+    hop: ['khoc', 'nghen', 'nghi', 'tinhnguoi', 'chacon', 'cha', 'xa', 'nuoc'],
+    chot: 'Mười lăm năm lưu lạc, một lời thề vẫn chưa cũ.',
+    gioi: 'Dưới một đêm trăng, Thúy Kiều và Kim Trọng thề sẽ ở bên nhau trọn đời. Chàng vừa về quê chịu tang, nhà Kiều gặp nạn, cha và em trai bị bắt. Cô chị cả đành bán mình lấy tiền cứu cha, rồi nhờ em gái giữ giúp lời thề. Đi qua ngần ấy sóng gió, nàng còn đường nào để về?' },
   { khoa: 'khonkho', slug: 'nhung-nguoi-khon-kho', ten: 'Những người khốn khổ', tg: 'Victor Hugo', dang: true, video: 'https://www.tiktok.com/@nguoiyeunguyentraa/video/7724319731037015317', link: 'https://s.shopee.vn/1gLBXBnVHY', bia: true, cao: 652,
     tl: ['Văn học nước ngoài', 'Tiểu thuyết', 'Văn học kinh điển'], goi: ['ngk', 'luoc', 'meo'],
     hop: ['doi', 'am', 'khoc', 'hyvong', 'candam', 'tinhnguoi', 'chacon', 'me', 'cha', 'ngheo', 'xa', 'xom'],
@@ -106,11 +111,6 @@ const SACH = [
     hop: ['khoc', 'nghen', 'nghi', 'dungvoi', 'chacon', 'nuong', 'cha', 'ngheo'],
     chot: 'Giấc mơ lớn nhất đời anh, thua một bữa cơm của vợ con.',
     gioi: 'Hộ mơ viết được một cuốn sách để đời. Thấy cô Từ bị bỏ rơi cùng đứa con mới đẻ, anh đón về nuôi, rồi cưới cô làm vợ. Con đông, nhà túng, anh phải viết vội lấy tiền, càng viết càng khinh chính mình. Mỗi lần say về, anh lại trút hết lên vợ con. Người từng cứu Từ, sao giờ lại làm cô khổ?' },
-  { khoa: 'kieu', slug: 'truyen-kieu', ten: 'Truyện Kiều', tg: 'Nguyễn Du', dang: false, video: '', link: 'https://s.shopee.vn/A00NZTthG2', bia: true, cao: 670,
-    tl: ['Văn học Việt Nam', 'Văn học kinh điển'], goi: ['namxuong', 'aphu', 'khonkho'],
-    hop: ['khoc', 'nghen', 'nghi', 'tinhnguoi', 'chacon', 'cha', 'xa', 'nuoc'],
-    chot: 'Mười lăm năm lưu lạc, một lời thề vẫn chưa cũ.',
-    gioi: 'Dưới một đêm trăng, Thúy Kiều và Kim Trọng thề sẽ ở bên nhau trọn đời. Chàng vừa về quê chịu tang, nhà Kiều gặp nạn, cha và em trai bị bắt. Cô chị cả đành bán mình lấy tiền cứu cha, rồi nhờ em gái giữ giúp lời thề. Đi qua ngần ấy sóng gió, nàng còn đường nào để về?' },
   { khoa: 'htb', slug: 'hoang-tu-be', ten: 'Hoàng tử bé', tg: 'Antoine de Saint-Exupéry', dang: false, video: '', link: 'https://s.shopee.vn/AAJnlmt3v5', bia: true, cao: 700,
     tl: ['Văn học nước ngoài', 'Văn học thiếu nhi', 'Văn học kinh điển'], goi: ['meo', 'ngk', 'demen'],
     hop: ['am', 'nghen', 'nghi', 'dungvoi', 'nuong', 'motminh', 'xa', 'loaivat', 'gio'],
