@@ -192,7 +192,7 @@ $('luu-qr').addEventListener('click', async e => {
   if (cham && qrTep && navigator.canShare?.({ files: [qrTep] })) { e.preventDefault(); try { await navigator.share({ files: [qrTep] }); } catch (l) { if (l.name !== 'AbortError') bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); } }
   else if (trongApp) { e.preventDefault(); bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); }      // trình duyệt trong app thường chặn tải tệp
 });
-$('ht-mail').textContent = LIEN_HE;
+$('ht-mail').append(LIEN_HE.split('@')[0], document.createElement('wbr'), '@' + LIEN_HE.split('@')[1]);
 $('ht-zalo').textContent = ZALO.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
 const chep = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
 /* máy hay trình duyệt trong app không mở được Zalo, app mail thì vẫn có số, địa chỉ để dán */
