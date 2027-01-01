@@ -56,6 +56,12 @@ a.giay:active,button.giay:active,.dong:active,.qua:active,.ray a:active,.ba a:ac
 .the b{display:block;font-weight:800;font-size:max(16px,calc(47*var(--u)));line-height:1.3;white-space:nowrap}
 .the span{display:block;font-weight:700;font-size:var(--f1);line-height:1.35;color:#6a4329;letter-spacing:-.02em;text-wrap:balance}
 .cam{background-color:var(--cam)!important;color:var(--cam-chu)!important}.the.cam span{color:#4a220e}
+/* hai thẻ ngang: mời quýt, hợp tác; luôn cao bằng nhau */
+.the2{padding-bottom:calc(20*var(--u))}
+.ngang2{display:grid;grid-auto-rows:1fr;gap:calc(20*var(--u));padding:0 calc(16*var(--u)) calc(24*var(--u));background:#74442a}
+.ngang{flex-direction:row;align-items:center;gap:12px;text-align:left;padding:8px 14px;min-height:58px}.ngang::before{display:none}
+.ngang>div{flex:1}.ngang b{line-height:1.25}.ngang>img{width:36px;flex:none}.ngang svg{width:16px;height:16px}.ngang .cap{width:36px;height:34px;padding:0 3px}
+.mq{background-color:#ffce84;color:var(--cam-chu)}.mq span{color:#5b3113}.ht{background-color:#2f6673;color:var(--kem)}.ht span{color:#dcebe6}
 .hang{margin:0 calc(28*var(--u));background-color:var(--lung);box-shadow:inset 0 calc(14*var(--u)) calc(18*var(--u)) rgba(40,20,10,.45)}
 .ten-hang{display:flex;align-items:center;justify-content:space-between;padding:calc(10*var(--u)) calc(16*var(--u)) 0 calc(22*var(--u));min-height:46px}
 .ten-hang h2{font:800 max(16px,calc(46*var(--u)))/1.4 "Be Vietnam Pro",sans-serif}
@@ -181,9 +187,15 @@ h3{font-weight:800;font-size:max(17px,calc(47*var(--u)));padding:26px calc(60*va
 #t-bao a{color:inherit;text-decoration:underline}.la-thu .nut:disabled{opacity:.6}
 #t-bao{font-size:var(--f2);font-weight:700;color:#8a3408;text-align:center}#t-bao:not(:empty){margin-top:calc(26*var(--u))}
 
-/* cuối trang đầu và màn mời quýt */
-.chan{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:24px calc(26*var(--u)) 10px}
-.chan .vien img{width:22px;flex:none}
+/* hợp tác */
+.la-ht{margin-top:calc(40*var(--u))}
+.la-ht ul{list-style:none;margin:0;padding:0;line-height:1.45}.la-ht li{position:relative;padding:7px 0 7px 29px}.la-ht li img{position:absolute;left:0;top:8px;width:20px}
+.mail{margin-top:14px;padding:12px 6px;border:1.5px dashed #8d7152;border-radius:calc(14*var(--u));background:#fffaf0;text-align:center}
+.mail small{display:block;font-size:var(--f1);font-weight:700;color:#6a4329}.mail b{font-weight:800;font-size:clamp(12.5px,4vw,17px);letter-spacing:-.02em;white-space:nowrap;user-select:all;-webkit-user-select:all}
+.la-ht .nut{justify-content:center;margin-top:12px}.la-ht .cam{margin-top:14px}.nut.phu{background:#fffaf0;border:1.5px solid #8d7152;box-shadow:none}
+.sang-thu{text-align:center;padding:0 20px;font-size:var(--f2)}.sang-thu a{display:inline-block;padding:10px 0;color:#ffc880;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+
+/* màn mời quýt */
 .la-moi{margin:calc(70*var(--u)) calc(50*var(--u)) calc(60*var(--u));padding:0 calc(60*var(--u)) calc(44*var(--u));border-radius:calc(16*var(--u));background-color:var(--kem);color:var(--muc);text-align:center;box-shadow:calc(7*var(--u)) calc(11*var(--u)) calc(18*var(--u)) rgba(10,10,20,.55)}
 .qua-moi{width:calc(200*var(--u));margin:0 auto calc(16*var(--u));position:relative;top:calc(-50*var(--u));margin-bottom:calc(-30*var(--u))}
 #qr{width:auto;max-width:100%;max-height:calc(var(--cao) - 330px);min-height:180px;object-fit:contain;margin:10px auto 0;border-radius:calc(14*var(--u));background:#fff;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}

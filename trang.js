@@ -170,12 +170,12 @@ $('thu').addEventListener('input', () => { $('t-bao').textContent = ''; });
 
 /* ---------- mời quýt và liên hệ ---------- */
 let qrTep = null;
-function timQR(i = 0) {      // dò xem đã có ảnh mã QR chưa, có mới hiện dòng mời
-  if (i >= ANH_QR.length) { if (!$('v-moi').hidden) hien('trang-dau'); return; } const a = new Image();
-  a.onload = () => { const q = $('qr'), n = $('luu-qr'); q.src = n.href = ANH_QR[i]; q.width = a.naturalWidth; q.height = a.naturalHeight; n.download = 'ma-qr-goc-sach-cua-quyt' + ANH_QR[i].slice(ANH_QR[i].lastIndexOf('.')); $('mo-moi').hidden = false; if (!$('v-moi').hidden) layQR(); };
+function timQR(i = 0) {      // dò xem đã có ảnh mã QR chưa, không có thì ẩn thẻ mời
+  if (i >= ANH_QR.length) { $('mo-moi').hidden = true; if (!$('v-moi').hidden) hien('trang-dau'); return; } const a = new Image();
+  a.onload = () => { const q = $('qr'), n = $('luu-qr'); q.src = n.href = ANH_QR[i]; q.width = a.naturalWidth; q.height = a.naturalHeight; n.download = 'ma-qr-goc-sach-cua-quyt' + ANH_QR[i].slice(ANH_QR[i].lastIndexOf('.')); if (!$('v-moi').hidden) layQR(); };
   a.onerror = () => timQR(i + 1); a.src = ANH_QR[i];
 }
-if (MOI_QUYT) { if (document.readyState === 'complete') timQR(); else addEventListener('load', () => timQR()); }
+if (MOI_QUYT) { if (document.readyState === 'complete') timQR(); else addEventListener('load', () => timQR()); } else $('mo-moi').hidden = true;
 async function layQR() {      // lấy sẵn tệp ảnh để bấm nút là mở được bảng chia sẻ ngay
   if (qrTep || !$('luu-qr').href) return;
   try { const b = await (await fetch($('luu-qr').href)).blob(); qrTep = new File([b], $('luu-qr').download, { type: b.type }); } catch {}
@@ -192,8 +192,10 @@ $('luu-qr').addEventListener('click', async e => {
   if (cham && qrTep && navigator.canShare?.({ files: [qrTep] })) { e.preventDefault(); try { await navigator.share({ files: [qrTep] }); } catch (l) { if (l.name !== 'AbortError') bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); } }
   else if (trongApp) { e.preventDefault(); bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); }      // trình duyệt trong app thường chặn tải tệp
 });
-if (LIEN_HE) { $('lien-he').href = 'mailto:' + LIEN_HE; $('lien-he').hidden = false; }
-$('lien-he').addEventListener('click', async () => { let c = ''; try { await navigator.clipboard.writeText(LIEN_HE); c = 'Đã chép mail: '; } catch {} bao((c || 'Mail của Quýt: ') + LIEN_HE, 6000); });      // máy không mở được app mail vẫn có địa chỉ
+if (LIEN_HE) { $('ht-mail').textContent = LIEN_HE; $('gui-mail').href = 'mailto:' + LIEN_HE; } else $('mo-hop-tac').hidden = true;
+const chepMail = async () => { try { await navigator.clipboard.writeText(LIEN_HE); return true; } catch { return false; } };
+$('gui-mail').addEventListener('click', async () => { if (await chepMail()) bao('Đã chép mail: ' + LIEN_HE, 6000); });      // máy không mở được app mail vẫn có địa chỉ
+$('chep-mail').addEventListener('click', async () => { bao(await chepMail() ? 'Đã chép mail của Quýt' : 'Bạn nhấn giữ dòng mail rồi chọn chép nhé', 5000); });
 
 /* ---------- thông báo nhỏ, nút lùi, chuyển trang ---------- */
 let hen;
@@ -211,12 +213,12 @@ function hien(h) {
   clearTimeout(henLui); const cu = duong[duong.length - 1]; if (cu) cho[cu] = scrollY;
   const quay = duong[duong.length - 2] === h; if (quay) duong.pop(); else duong.push(h);
   const s = SACH.find(x => x.slug === h), n = nhom.find(x => linkNhom(x) === '#' + h);
-  const v = s ? 'sach' : n ? 'tat-ca' : h === 'hom-nay-doc-gi' ? 'quyt' : h === 'thu-gui-quyt' ? 'thu' : h === 'moi-quyt' && MOI_QUYT ? 'moi' : 'nha';
+  const v = s ? 'sach' : n ? 'tat-ca' : h === 'hom-nay-doc-gi' ? 'quyt' : h === 'thu-gui-quyt' ? 'thu' : h === 'moi-quyt' && MOI_QUYT ? 'moi' : h === 'hop-tac' && LIEN_HE ? 'hop-tac' : 'nha';
   if (s) { veSach(s); if (!quay) ghi('mo_sach', s); }
   if (n) { if (!quay && n !== het) $('tim').value = ''; loc = n; veDanhSach(); }
   if (v === 'quyt') { if (!quay || !bo3.length) rutCau(); veHoi(); for (const i of ['boc-2', 'boc-3', 'no']) new Image().src = `hinh/${i}.webp`; }
   if (v === 'moi') { if (!$('qr').src) { timQR(); } layQR(); }
-  for (const x of ['nha', 'tat-ca', 'sach', 'quyt', 'thu', 'moi']) $('v-' + x).hidden = x !== v;
+  for (const x of ['nha', 'tat-ca', 'sach', 'quyt', 'thu', 'moi', 'hop-tac']) $('v-' + x).hidden = x !== v;
   if (n) { hienNutChon(); $('ten-ds').textContent = n === het ? 'Tất cả truyện' : n; }
   document.body.dataset.man = v; document.body.classList.toggle('co-thanh', v === 'sach');
   if (v !== 'tat-ca') document.activeElement?.blur?.();

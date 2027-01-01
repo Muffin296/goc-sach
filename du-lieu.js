@@ -11,8 +11,8 @@ const DIA_CHI = '';   // để trống: link chia sẻ tự lấy theo địa ch
 const LINK_VIDEO = 'https://docs.google.com/spreadsheets/d/1iGryLh8NKQptZkFpKbL8T2kVhSY_xqYjle57jIHBB8U/gviz/tq?tqx=out:csv&headers=1&gid=408779795&range=A:B';   // Google Sheet Quýt tự dán link video: có link thì truyện sang Đã lên video, ô trống là Sắp lên video. video và dang ở dưới chỉ dùng khi không đọc được Sheet
 const LINK_THU = 'https://docs.google.com/forms/d/e/1FAIpQLSc8WtiUqg_uzd54izwqaVAxXqq6ie33OZXW9_BrkYzzl6qdMQ/viewform';   // link Google Form nhận thư. Người xem điền ngay trên trang, trang gửi vào form này. Để trống là hòm thư chưa mở
 const O_THU = { ten: 'entry.1458586797', truyen: 'entry.281009302', loi: 'entry.943704455' };   // mã ba câu trong form (entry.số), đổi form thì đổi theo
-const LIEN_HE = 'buinguyenmphuc296@gmail.com';   // mail ở nút Liên hệ cuối trang đầu, để trống thì ẩn nút
-const MOI_QUYT = true;   // true là hiện dòng "Mời Quýt vài quả quýt" khi có ảnh mã QR trong hinh/; false là tắt hẳn
+const LIEN_HE = 'buinguyenmphuc296@gmail.com';   // mail ở màn Hợp tác với Quýt, để trống thì ẩn thẻ
+const MOI_QUYT = true;   // true là hiện thẻ "Mời Quýt vài quả quýt" khi có ảnh mã QR trong hinh/; false là tắt hẳn
 const ANH_QR = ['hinh/ma-qr.jpg', 'hinh/ma-qr.png', 'hinh/ma-qr.jpeg'];   // thả ảnh mã QR vào hinh/ với một trong ba tên này; chưa có ảnh thì trang tự ẩn mục mời quýt
 
 const SACH = [
