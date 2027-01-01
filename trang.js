@@ -192,10 +192,14 @@ $('luu-qr').addEventListener('click', async e => {
   if (cham && qrTep && navigator.canShare?.({ files: [qrTep] })) { e.preventDefault(); try { await navigator.share({ files: [qrTep] }); } catch (l) { if (l.name !== 'AbortError') bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); } }
   else if (trongApp) { e.preventDefault(); bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); }      // trình duyệt trong app thường chặn tải tệp
 });
-if (LIEN_HE) { $('ht-mail').textContent = LIEN_HE; $('gui-mail').href = 'mailto:' + LIEN_HE; } else $('mo-hop-tac').hidden = true;
-const chepMail = async () => { try { await navigator.clipboard.writeText(LIEN_HE); return true; } catch { return false; } };
-$('gui-mail').addEventListener('click', async () => { if (await chepMail()) bao('Đã chép mail: ' + LIEN_HE, 6000); });      // máy không mở được app mail vẫn có địa chỉ
-$('chep-mail').addEventListener('click', async () => { bao(await chepMail() ? 'Đã chép mail của Quýt' : 'Bạn nhấn giữ dòng mail rồi chọn chép nhé', 5000); });
+$('ht-mail').textContent = LIEN_HE; $('gui-mail').href = 'mailto:' + LIEN_HE;
+$('ht-zalo').textContent = ZALO.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'); $('nhan-zalo').href = 'https://zalo.me/' + ZALO;
+const chep = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
+/* máy hay trình duyệt trong app không mở được Zalo, app mail thì vẫn có số, địa chỉ để dán */
+$('nhan-zalo').addEventListener('click', async () => { bao((await chep(ZALO) ? 'Đã chép số Zalo: ' : 'Số Zalo của Quýt: ') + ZALO, 6000); });
+$('gui-mail').addEventListener('click', async () => { bao((await chep(LIEN_HE) ? 'Đã chép mail: ' : 'Mail của Quýt: ') + LIEN_HE, 6000); });
+$('chep-so').addEventListener('click', async () => { bao(await chep(ZALO) ? 'Đã chép số Zalo của Quýt' : 'Bạn nhấn giữ dòng số rồi chọn chép nhé', 5000); });
+$('chep-mail').addEventListener('click', async () => { bao(await chep(LIEN_HE) ? 'Đã chép mail của Quýt' : 'Bạn nhấn giữ dòng mail rồi chọn chép nhé', 5000); });
 
 /* ---------- thông báo nhỏ, nút lùi, chuyển trang ---------- */
 let hen;
@@ -213,7 +217,7 @@ function hien(h) {
   clearTimeout(henLui); const cu = duong[duong.length - 1]; if (cu) cho[cu] = scrollY;
   const quay = duong[duong.length - 2] === h; if (quay) duong.pop(); else duong.push(h);
   const s = SACH.find(x => x.slug === h), n = nhom.find(x => linkNhom(x) === '#' + h);
-  const v = s ? 'sach' : n ? 'tat-ca' : h === 'hom-nay-doc-gi' ? 'quyt' : h === 'thu-gui-quyt' ? 'thu' : h === 'moi-quyt' && MOI_QUYT ? 'moi' : h === 'hop-tac' && LIEN_HE ? 'hop-tac' : 'nha';
+  const v = s ? 'sach' : n ? 'tat-ca' : h === 'hom-nay-doc-gi' ? 'quyt' : h === 'thu-gui-quyt' ? 'thu' : h === 'moi-quyt' && MOI_QUYT ? 'moi' : h === 'hop-tac' ? 'hop-tac' : 'nha';
   if (s) { veSach(s); if (!quay) ghi('mo_sach', s); }
   if (n) { if (!quay && n !== het) $('tim').value = ''; loc = n; veDanhSach(); }
   if (v === 'quyt') { if (!quay || !bo3.length) rutCau(); veHoi(); for (const i of ['boc-2', 'boc-3', 'no']) new Image().src = `hinh/${i}.webp`; }
