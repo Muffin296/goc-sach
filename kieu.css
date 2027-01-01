@@ -193,7 +193,7 @@ h3{font-weight:800;font-size:max(17px,calc(47*var(--u)));padding:26px calc(60*va
 .hai-lien{display:grid;grid-auto-rows:1fr;row-gap:calc(2*var(--g) + 1px);margin-top:calc(2*var(--g) + 1px)}
 .lien{position:relative;display:flex;align-items:center;gap:8px}.lien::before{content:"";position:absolute;left:0;right:0;top:calc(-1px - var(--g));height:1px;background:#d9c6a0}.lien p{flex:1;min-width:0}
 .lien small{display:block;font-size:var(--f1);line-height:20px;font-weight:700;color:#6a4329}.lien b{display:block;font-weight:700;font-size:clamp(14px,3.75vw,16.5px);line-height:32px;letter-spacing:-.015em;user-select:all;-webkit-user-select:all}
-.zalo b{font-weight:800;font-size:clamp(21px,6.4vw,28px);letter-spacing:.005em}#ht-mail{line-height:28px;padding-bottom:4px}@media(max-width:350px){#ht-mail{line-height:20px;padding:0}}
+.zalo b{font-weight:800;font-size:clamp(21px,6.3vw,25px);letter-spacing:.005em}#ht-mail{line-height:28px;padding-bottom:4px}@media(max-width:350px){#ht-mail{line-height:20px;padding:0}}
 .la-ht .nut{flex:none;width:68px;height:46px;min-height:0;justify-content:center;margin:0;padding:0;font-size:16px}
 .sang-thu{text-align:center;padding:0 20px;font-size:var(--f2)}.sang-thu a{display:inline-block;padding:10px 0;color:#ffc880;font-weight:800;text-decoration:underline;text-underline-offset:4px}
 
