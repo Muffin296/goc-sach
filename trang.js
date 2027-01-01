@@ -192,12 +192,10 @@ $('luu-qr').addEventListener('click', async e => {
   if (cham && qrTep && navigator.canShare?.({ files: [qrTep] })) { e.preventDefault(); try { await navigator.share({ files: [qrTep] }); } catch (l) { if (l.name !== 'AbortError') bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); } }
   else if (trongApp) { e.preventDefault(); bao('Bạn nhấn giữ mã QR rồi chọn lưu ảnh nhé', 6000); }      // trình duyệt trong app thường chặn tải tệp
 });
-$('ht-mail').textContent = LIEN_HE; $('gui-mail').href = 'mailto:' + LIEN_HE;
-$('ht-zalo').textContent = ZALO.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'); $('nhan-zalo').href = 'https://zalo.me/' + ZALO;
+$('ht-mail').textContent = LIEN_HE;
+$('ht-zalo').textContent = ZALO.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
 const chep = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
 /* máy hay trình duyệt trong app không mở được Zalo, app mail thì vẫn có số, địa chỉ để dán */
-$('nhan-zalo').addEventListener('click', async () => { bao((await chep(ZALO) ? 'Đã chép số Zalo: ' : 'Số Zalo của Quýt: ') + ZALO, 6000); });
-$('gui-mail').addEventListener('click', async () => { bao((await chep(LIEN_HE) ? 'Đã chép mail: ' : 'Mail của Quýt: ') + LIEN_HE, 6000); });
 $('chep-so').addEventListener('click', async () => { bao(await chep(ZALO) ? 'Đã chép số Zalo của Quýt' : 'Bạn nhấn giữ dòng số rồi chọn chép nhé', 5000); });
 $('chep-mail').addEventListener('click', async () => { bao(await chep(LIEN_HE) ? 'Đã chép mail của Quýt' : 'Bạn nhấn giữ dòng mail rồi chọn chép nhé', 5000); });
 
