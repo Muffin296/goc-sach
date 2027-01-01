@@ -92,7 +92,7 @@ const SACH = [
     hop: ['khoc', 'nghen', 'tinhnguoi', 'chacon', 'motminh', 'cha', 'ngheo', 'lang', 'loaivat', 'xom'],
     chot: 'Lão khóc, vì đã trót lừa một con chó.',
     gioi: 'Con trai đi làm phu đồn điền, lão Hạc chỉ còn cậu Vàng, con chó anh để lại. Ốm một trận, mất mùa một vụ, lão đành bán nó rồi khóc như một đứa trẻ. Có tiền trong tay, lão vẫn chỉ ăn khoai, ăn củ chuối qua ngày. Lão nhịn như thế vì ai?' },
-  { khoa: 'camngot', slug: 'cay-cam-ngot-cua-toi', ten: 'Cây cam ngọt của tôi', tg: 'José Mauro de Vasconcelos', dang: false, video: '', link: '', bia: true, cao: 641,
+  { khoa: 'camngot', slug: 'cay-cam-ngot-cua-toi', ten: 'Cây cam ngọt của tôi', tg: 'José Mauro de Vasconcelos', dang: false, video: '', link: 'https://s.shopee.vn/907zlieFO6', bia: true, cao: 641,
     tl: ['Văn học nước ngoài', 'Tiểu thuyết'], goi: ['luoc', 'htb', 'meo'],
     hop: ['am', 'khoc', 'nghen', 'tinhnguoi', 'chacon', 'cha', 'nuong', 'ngheo', 'hieulam', 'xa', 'xom'],
     chot: 'Có những đứa trẻ nghịch ngợm, chỉ đang chờ một người chịu nghe.',
