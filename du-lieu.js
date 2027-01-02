@@ -17,6 +17,11 @@ const MOI_QUYT = true;   // true là hiện thẻ "Mời Quýt vài quả quýt"
 const ANH_QR = ['hinh/ma-qr.jpg', 'hinh/ma-qr.png', 'hinh/ma-qr.jpeg'];   // thả ảnh mã QR vào hinh/ với một trong ba tên này; chưa có ảnh thì trang tự ẩn mục mời quýt
 
 const SACH = [
+  { khoa: 'dambighet', slug: 'dam-bi-ghet', ten: 'Dám bị ghét', tg: 'Kishimi Ichiro và Koga Fumitake', dang: false, video: '', link: 'https://s.shopee.vn/7VJDGVkUAK', bia: true, cao: 630,
+    tl: ['Kỹ năng', 'Tâm lý'], goi: ['htb', 'ngk', 'kieuhanh'],
+    hop: ['doi', 'nghi', 'candam', 'tudo', 'so', 'xa'],
+    chot: 'Muốn không ai ghét mình, có khi người bị bỏ quên lại là mình.',
+    gioi: 'Một cậu thanh niên đã quen sống theo ý bố mẹ, chỉ mong được công nhận. Nghe nói có ông triết gia bảo ai cũng thay đổi được, cậu tìm tới tận nhà để cãi cho ra lẽ. Hai người cãi nhau suốt năm buổi tối, từ chuyện cũ hồi nhỏ tới chuyện sợ người ta giận mình. Rồi ông đưa cho cậu đúng một câu để tự hỏi. Câu đó là gì mà cậu nghĩ mãi không thôi?' },
   { khoa: 'thep', slug: 'thep-da-toi-the-day', ten: 'Thép đã tôi thế đấy', tg: 'Nikolai Ostrovsky', dang: false, video: '', link: 'https://s.shopee.vn/5qAzyxnqdQ', bia: true, cao: 609,
     tl: ['Văn học nước ngoài', 'Tiểu thuyết', 'Văn học kinh điển'], goi: ['onggia', 'khonkho', 'doigiohu'],
     hop: ['doi', 'hyvong', 'nghi', 'candam', 'tinhnguoi', 'motminh', 'ngheo', 'xa'],
