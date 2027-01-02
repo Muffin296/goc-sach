@@ -132,7 +132,7 @@ const SACH = [
     hop: ['khoc', 'nghen', 'nghi', 'candam', 'motminh', 'lang', 'loaivat', 'xom'],
     chot: 'Cô gái hay ngồi khóc ngày nào, rồi cũng tự mình đứng dậy.',
     gioi: 'Mẹ mất, rồi cha cũng qua đời, Tấm ở với dì ghẻ và cô em Cám. Chăn trâu, gánh nước, giã gạo đều đến tay nàng, chỉ có con cá bống dưới giếng làm bạn. Mỗi lần nàng khóc, Bụt lại hiện ra giúp. Nhưng tới lúc bị hại nặng nhất, nàng gọi ai cũng không còn thấy nữa. Một mình, nàng sẽ quay về bằng cách nào?' },
-  { khoa: 'haiduatre', slug: 'hai-dua-tre', ten: 'Hai đứa trẻ', tg: 'Thạch Lam', dang: false, video: '', link: '', bia: true, cao: 613, nhan: true,
+  { khoa: 'haiduatre', slug: 'hai-dua-tre', ten: 'Hai đứa trẻ', tg: 'Thạch Lam', dang: false, video: '', link: 'https://s.shopee.vn/3qPlbAUUTs', bia: true, cao: 612, nhan: true,
     tl: ['Văn học Việt Nam', 'Truyện ngắn Việt Nam'], goi: ['laohac', 'vonhat', 'chipheo'],
     hop: ['am', 'hyvong', 'nghen', 'nghi', 'dungvoi', 'nuong', 'ngheo', 'lang', 'xom'],
     chot: 'Đêm nào cũng cố thức, chỉ để chờ một chuyến tàu chạy qua.',
