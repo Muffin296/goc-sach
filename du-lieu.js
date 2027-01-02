@@ -17,6 +17,11 @@ const MOI_QUYT = true;   // true là hiện thẻ "Mời Quýt vài quả quýt"
 const ANH_QR = ['hinh/ma-qr.jpg', 'hinh/ma-qr.png', 'hinh/ma-qr.jpeg'];   // thả ảnh mã QR vào hinh/ với một trong ba tên này; chưa có ảnh thì trang tự ẩn mục mời quýt
 
 const SACH = [
+  { khoa: 'thep', slug: 'thep-da-toi-the-day', ten: 'Thép đã tôi thế đấy', tg: 'Nikolai Ostrovsky', dang: false, video: '', link: '', bia: true, cao: 609,
+    tl: ['Văn học nước ngoài', 'Tiểu thuyết', 'Văn học kinh điển'], goi: ['onggia', 'khonkho', 'doigiohu'],
+    hop: ['doi', 'hyvong', 'nghi', 'candam', 'tinhnguoi', 'motminh', 'ngheo', 'xa'],
+    chot: 'Nghèo một lúc, đâu có gì phải cúi mặt.',
+    gioi: 'Giữa mùa đông thiếu củi, Pavel cùng mấy trăm người vào rừng làm gấp một đoạn đường sắt. Áo anh rách, một chân đi giày, một chân xỏ chiếc ủng đi mượn. Đúng hôm đó có đoàn tàu mắc kẹt trong tuyết, và người bước xuống lại là Tonya, cô gái anh từng thương. Cô nhìn mãi mới nhận ra anh, rồi hỏi một câu làm ai nghe cũng nóng mặt. Anh sẽ trả lời cô thế nào?' },
   { khoa: 'onggia', slug: 'ong-gia-va-bien-ca', ten: 'Ông già và biển cả', tg: 'Ernest Hemingway', dang: false, video: '', link: 'https://s.shopee.vn/4B2lBolapI', bia: true, cao: 668,
     tl: ['Văn học nước ngoài', 'Tiểu thuyết', 'Văn học kinh điển'], goi: ['ngk', 'htb', 'laohac'],
     hop: ['hyvong', 'nghen', 'nghi', 'candam', 'motminh', 'nuong', 'ngheo', 'xa', 'loaivat', 'nuoc'],
