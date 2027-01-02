@@ -17,6 +17,11 @@ const MOI_QUYT = true;   // true là hiện thẻ "Mời Quýt vài quả quýt"
 const ANH_QR = ['hinh/ma-qr.jpg', 'hinh/ma-qr.png', 'hinh/ma-qr.jpeg'];   // thả ảnh mã QR vào hinh/ với một trong ba tên này; chưa có ảnh thì trang tự ẩn mục mời quýt
 
 const SACH = [
+  { khoa: 'onggia', slug: 'ong-gia-va-bien-ca', ten: 'Ông già và biển cả', tg: 'Ernest Hemingway', dang: false, video: '', link: 'https://s.shopee.vn/4B2lBolapI', bia: true, cao: 668,
+    tl: ['Văn học nước ngoài', 'Tiểu thuyết', 'Văn học kinh điển'], goi: ['ngk', 'htb', 'laohac'],
+    hop: ['hyvong', 'nghen', 'nghi', 'candam', 'motminh', 'nuong', 'ngheo', 'xa', 'loaivat', 'nuoc'],
+    chot: 'Cố hết sức mà vẫn trắng tay, chưa chắc đã là thua.',
+    gioi: 'Tám mươi bốn ngày liền, ông già Santiago không câu được con cá nào. Cả làng bảo ông xui, cậu bé hay đi biển cùng ông cũng bị bố mẹ bắt sang thuyền khác. Sáng thứ tám mươi lăm, trời còn tối, ông một mình chèo ra thật xa. Trưa hôm đó, có thứ gì cắn câu, to tới mức lôi luôn cả chiếc thuyền ra khơi. Một ông già với đôi tay trần thì giữ được nó bao lâu?' },
   { khoa: 'doigiohu', slug: 'doi-gio-hu', ten: 'Đồi gió hú', tg: 'Emily Brontë', dang: true, video: 'https://vt.tiktok.com/YSJP8y4Knv/', link: 'https://s.shopee.vn/9ARHFuae0c', bia: true, cao: 654,
     tl: ['Văn học nước ngoài', 'Tiểu thuyết', 'Văn học kinh điển'], goi: ['khonkho', 'htb', 'chipheo'],
     hop: ['khoc', 'nghen', 'nghi', 'dungvoi', 'motminh', 'hieulam', 'xa', 'gio'],
