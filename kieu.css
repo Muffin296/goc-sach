@@ -80,7 +80,11 @@ a.giay:active,button.giay:active,.dong:active,.qua:active,.ray a:active,.ba a:ac
 .co-nhan{display:block;position:relative;height:100%}
 .co-nhan>b{position:absolute;left:0;right:0;bottom:0;min-height:26%;display:flex;align-items:center;justify-content:center;padding:3px 4px;background:var(--kem);color:var(--muc);font:700 max(13px,calc(36*var(--u)))/1.2 Lora,serif;text-align:center;text-wrap:balance;border-radius:0 0 calc(5*var(--u)) calc(5*var(--u));box-shadow:0 -2px 4px rgba(10,10,20,.25)}
 .van{height:calc(46*var(--u));margin:0 calc(4*var(--u));position:relative;z-index:1;background-color:var(--go);border-top:calc(7*var(--u)) solid var(--go-s);border-radius:calc(5*var(--u));box-shadow:0 calc(9*var(--u)) calc(12*var(--u)) rgba(10,10,20,.5)}
-.o-cuoi{margin:0 calc(28*var(--u));background-color:var(--lung)}.o-cuoi img{width:100%}
+.o-cuoi{position:relative;margin:0 calc(28*var(--u));background-color:var(--lung)}.o-cuoi img{width:100%}
+/* tivi và cuốn sách là nút YouTube, Facebook, đứng trên kệ cạnh con mèo; cây quýt trong ảnh bị che bớt để có chỗ */
+.o-cuoi>img{clip-path:inset(0 27% 0 0)}
+.o-cuoi a{position:absolute;bottom:0}.yt{left:calc(594*var(--u));width:calc(200*var(--u))}.fb{left:calc(798*var(--u));width:calc(150*var(--u))}
+.o-cuoi a:active{filter:brightness(.88);transform:scale(.96)}
 
 /* khung lướt ngang: mép mờ báo còn nữa, mũi tên hiện khi dùng chuột */
 .truot{position:relative}
