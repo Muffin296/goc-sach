@@ -17,6 +17,11 @@ const MOI_QUYT = true;   // true là hiện thẻ "Mời Quýt vài quả quýt"
 const ANH_QR = ['hinh/ma-qr.jpg', 'hinh/ma-qr.png', 'hinh/ma-qr.jpeg'];   // thả ảnh mã QR vào hinh/ với một trong ba tên này; chưa có ảnh thì trang tự ẩn mục mời quýt
 
 const SACH = [
+  { khoa: 'haisophan', slug: 'hai-so-phan', ten: 'Hai số phận', tg: 'Jeffrey Archer', dang: false, video: '', link: '', bia: true, cao: 646,
+    tl: ['Văn học nước ngoài', 'Tiểu thuyết', 'Văn học kinh điển'], goi: ['thep', 'khonkho', 'ngk'],
+    hop: ['doi', 'hyvong', 'nghi', 'candam', 'tinhnguoi', 'motminh', 'cha', 'ngheo', 'hieulam', 'xa', 'nuoc'],
+    chot: 'Ghét nhau gần cả đời, mà chưa từng hiểu hết về nhau.',
+    gioi: 'William Kane và Abel chào đời cùng một ngày. Một đứa ở Mỹ, có sẵn cả ngân hàng đang chờ. Một đứa được nhặt về giữa khu rừng Ba Lan, mất hết người thân, phải trốn từ Siberia sang tận nước Mỹ. Hơn hai mươi năm sau, một khoản nợ khiến hai người gặp nhau, rồi ghét nhau gần cả đời. Đúng lúc Abel sắp mất trắng, lại có người bỏ tiền ra giúp mà nhất định giấu tên. Người đó là ai?' },
   { khoa: 'dambighet', slug: 'dam-bi-ghet', ten: 'Dám bị ghét', tg: 'Kishimi Ichiro và Koga Fumitake', dang: false, video: '', link: 'https://s.shopee.vn/7VJDGVkUAK', bia: true, cao: 630,
     tl: ['Kỹ năng', 'Tâm lý'], goi: ['htb', 'ngk', 'kieuhanh'],
     hop: ['doi', 'nghi', 'candam', 'tudo', 'so', 'xa'],
